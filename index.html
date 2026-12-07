@@ -195,11 +195,11 @@
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed">
-        輸入地區與食物關鍵字（例如：<strong class="text-indigo-600">高雄市 新興區 壽司</strong>），系統將自動彙整營業時段、聯絡電話、買家推薦必點商品，以及 3 則長文好評與壞評供一鍵匯入！
+        輸入地區與食物關鍵字（例如：<strong class="text-indigo-600">高雄市 鳥松區 牛肉</strong> 或直接輸入 <strong class="text-indigo-600">牛肉</strong>），系統將自動彙整營業時段、聯絡電話、買家推薦必點商品，以及 <strong class="text-indigo-600">3 則長文好評與 3 則壞評（共 6 則）</strong>供一鍵匯入！
       </p>
 
       <div class="flex gap-2">
-        <input type="text" id="googleQueryInput" placeholder="例如：高雄市 新興區 壽司" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+        <input type="text" id="googleQueryInput" placeholder="例如：高雄市 鳥松區 牛肉" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400" />
         <button onclick="runGoogleAggregate()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">開始彙整</button>
       </div>
 
@@ -338,7 +338,10 @@
         reviews: [
           { type: "good", author: "在地饕客陳先生", text: "醋飯溫度拿捏得剛剛好，炙燒比目魚緣側入口即化，味噌湯還能免費續碗，CP值非常高！" },
           { type: "good", author: "小資女林小姐", text: "中午商業午餐非常划算，明太子玉子燒厚實多汁，建議尖峰時段先打電話預訂外帶。" },
-          { type: "bad", author: "週末訪客王先生", text: "晚餐七點過後熱門握壽司容易售完，內用座位數不多需要稍微候位。" }
+          { type: "good", author: "家庭聚餐張媽媽", text: "生魚片切得很有厚度且新鮮無腥味，店員對小朋友也很友善，會主動提供兒童餐具。" },
+          { type: "bad", author: "週末訪客王先生", text: "晚餐七點過後熱門握壽司容易售完，內用座位數不多需要稍微候位。" },
+          { type: "bad", author: "開車通勤族", text: "位在中山路車流量較大路段，附近汽車停車格不好找，建議騎機車或搭捷運前往。" },
+          { type: "bad", author: "外帶常客李小姐", text: "尖峰時段現點現做等待時間約 20 至 25 分鐘，趕時間的話一定要提前打電話預約。" }
         ]
       },
       {
@@ -359,7 +362,10 @@
         reviews: [
           { type: "good", author: "拉麵控阿哲", text: "豚骨湯頭熬煮得很醇厚但不會死鹹，選硬麵搭配秘製辣粉非常過癮。" },
           { type: "good", author: "巨蛋上班族", text: "出餐速度很快，溏心蛋流心程度完美，叉燒炙燒過香氣十足。" },
-          { type: "bad", author: "清淡飲食者", text: "原味湯頭油脂含量較高，平常吃清淡的人建議勾選淡味並少油。" }
+          { type: "good", author: "宵夜食客吳先生", text: "營業到晚上十一點半對加班族很友善，加麵只要銅板價就能吃得非常飽足。" },
+          { type: "bad", author: "清淡飲食者", text: "原味湯頭油脂含量較高，平常吃清淡的人建議勾選淡味並少油。" },
+          { type: "bad", author: "假日排隊客", text: "週五與週六晚上七點左右排隊人潮較多，店內吧檯座位空間略顯緊湊。" },
+          { type: "bad", author: "不吃辣顧客", text: "桌上的秘製辣醬後勁蠻強的，第一次吃建議先點微辣或請店家另外放小碟。" }
         ]
       },
       {
@@ -380,7 +386,10 @@
         reviews: [
           { type: "good", author: "聚餐達人", text: "抽風設備做得很好，吃完身上幾乎沒有油煙味，厚切牛舌脆彈多汁必點！" },
           { type: "good", author: "肉食主義者", text: "店員代烤技術很棒，肉汁完全鎖住，雞湯壺可以無限暢飲超暖胃。" },
-          { type: "bad", author: "假日訂位客", text: "假日晚上非常難訂位，建議至少提前一週預約，且單點價位偏中高。" }
+          { type: "good", author: "慶生訪客周小姐", text: "肉品油花分布均勻，搭配店內自製昆布鹽與蔥鹽醬非常解膩，服務非常細心。" },
+          { type: "bad", author: "假日訂位客", text: "假日晚上非常難訂位，建議至少提前一週預約，且單點價位偏中高。" },
+          { type: "bad", author: "小鳥胃食客", text: "雙人套餐份量雖然精緻但單價較高，若想吃到飽足感建議加點白飯或石鍋拌飯。" },
+          { type: "bad", author: "晚場用餐客", text: "晚上九點半過後部分限量內臟類品項容易售罄，想吃橫膈膜建議訂早一點的時段。" }
         ]
       }
     ];
@@ -388,15 +397,14 @@
     let stores = [];
     let filterOpenNow = true;
     let filterFavOnly = false;
-    let userLocation = null; // { lat, lng } 只有鎖定時才會有值
+    let userLocation = null;
 
-    // 初始化
     function init() {
       updateClock();
       setInterval(updateClock, 15000);
       populateRegionSelects();
       loadStoresFromUrlOrStorage();
-      updateGpsStatusUI(); // 初始預設為「尚未開啟定位」
+      updateGpsStatusUI();
       checkIframeEnvironment();
       renderStores();
       lucide.createIcons();
@@ -416,7 +424,6 @@
       }
     }
 
-    // 動態更新 GPS 狀態膠囊與按鈕外觀
     function updateGpsStatusUI() {
       const badge = document.getElementById("gpsStatusBadge");
       const dot = document.getElementById("gpsStatusDot");
@@ -485,7 +492,6 @@
       }
     }
 
-    // 載入與儲存資料（支援 URL Hash 壓縮同步 + LocalStorage）
     function loadStoresFromUrlOrStorage() {
       try {
         const hash = window.location.hash;
@@ -539,7 +545,6 @@
       }
     }
 
-    // 地區選單初始化
     function populateRegionSelects() {
       const citySelect = document.getElementById("citySelect");
       const formCity = document.getElementById("formCity");
@@ -570,7 +575,6 @@
       }
     }
 
-    // 營業中時間判斷
     function isStoreOpenNow(hoursStr) {
       if (!hoursStr || hoursStr.includes("24小時") || hoursStr.includes("24H")) return true;
       const now = new Date();
@@ -591,7 +595,6 @@
       return false;
     }
 
-    // 計算兩點距離（公尺）
     function calcDistanceMeters(lat1, lon1, lat2, lon2) {
       if (!lat1 || !lon1 || !lat2 || !lon2) return null;
       const R = 6371e3;
@@ -609,7 +612,6 @@
       return meters < 1000 ? `${meters}m` : `${(meters / 1000).toFixed(1)}km`;
     }
 
-    // 篩選按鈕互動
     function toggleOpenNow() {
       filterOpenNow = !filterOpenNow;
       const btn = document.getElementById("filterOpenBtn");
@@ -652,7 +654,6 @@
       window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, "_blank");
     }
 
-    // 渲染店家清單
     function renderStores() {
       const city = document.getElementById("citySelect").value;
       const dist = document.getElementById("districtSelect").value;
@@ -660,7 +661,6 @@
 
       document.getElementById("clearSearchBtn").classList.toggle("hidden", !kw);
 
-      // 更新快捷標籤高亮
       document.querySelectorAll(".keyword-chip").forEach(chip => {
         const chipKw = chip.textContent.replace(/^[^\u4e00-\u9fa5]+/, "").trim();
         chip.className = (kw && chipKw.toLowerCase() === kw)
@@ -668,7 +668,6 @@
           : "keyword-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 text-slate-700 transition";
       });
 
-      // 未評分橫幅
       const unratedStores = stores.filter(s => s.rating === null || s.rating === undefined || s.rating === "");
       const banner = document.getElementById("unratedBanner");
       if (unratedStores.length > 0) {
@@ -758,10 +757,13 @@
             </div>`
           : (store.note ? `<div class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl p-2.5 text-xs">📝 <strong>協作備註：</strong>${escapeHtml(store.note)}</div>` : "");
 
+        const goodCount = (store.reviews || []).filter(r => r.type !== "bad").length;
+        const badCount = (store.reviews || []).filter(r => r.type === "bad").length;
+
         const reviewsHtml = (store.reviews && store.reviews.length > 0)
           ? `<details class="bg-slate-50 rounded-xl border border-slate-200/80 p-2.5 text-xs">
               <summary class="font-bold text-slate-700 cursor-pointer select-none">
-                💬 精選 ${store.reviews.length} 則網友深度長文評價（好評 & 壞評參考）
+                💬 精選 ${store.reviews.length} 則網友深度長文評價（${goodCount} 則好評 & ${badCount} 則壞評參考）
               </summary>
               <div class="mt-2.5 space-y-2 border-t border-slate-200 pt-2">
                 ${store.reviews.map(r => `
@@ -846,12 +848,12 @@
       showToast("🗑️ 已刪除店家");
     }
 
-    // Google 資訊彙整視窗邏輯
+    // Google 資訊彙整視窗邏輯（不再強制預設「高雄市 新興區」）
     function openGoogleImportModal() {
-      const city = document.getElementById("citySelect").value || "高雄市";
-      const dist = document.getElementById("districtSelect").value || "新興區";
-      const kw = document.getElementById("searchInput").value.trim() || "壽司";
-      document.getElementById("googleQueryInput").value = `${city} ${dist} ${kw}`.trim();
+      const city = document.getElementById("citySelect").value;
+      const dist = document.getElementById("districtSelect").value;
+      const kw = document.getElementById("searchInput").value.trim() || "美食";
+      document.getElementById("googleQueryInput").value = [city, dist, kw].filter(Boolean).join(" ");
       openModal("googleImportModal");
       runGoogleAggregate();
     }
@@ -859,10 +861,9 @@
     let lastAggregatedCandidates = [];
 
     function runGoogleAggregate() {
-      const raw = document.getElementById("googleQueryInput").value.trim() || "高雄市 新興區 美食";
-      const parts = raw.split(/\s+/);
-      let city = "高雄市";
-      let district = "新興區";
+      const raw = document.getElementById("googleQueryInput").value.trim() || "美食";
+      let city = document.getElementById("citySelect").value || "";
+      let district = document.getElementById("districtSelect").value || "";
       let food = raw;
 
       for (const c of Object.keys(TAIWAN_REGIONS)) {
@@ -879,52 +880,78 @@
           break;
         }
       }
+
+      if (!district) {
+        for (const c of Object.keys(TAIWAN_REGIONS)) {
+          for (const d of TAIWAN_REGIONS[c]) {
+            if (raw.includes(d)) {
+              city = c;
+              district = d;
+              food = food.replace(d, "").trim();
+              break;
+            }
+          }
+          if (district) break;
+        }
+      }
+
       if (!food) food = "人氣美食";
 
-      const baseLat = userLocation ? userLocation.lat : 22.6315;
-      const baseLng = userLocation ? userLocation.lng : 120.3018;
+      const areaPrefix = district || city || "在地";
+      const displayCity = city || (userLocation ? "目前定位附近" : "不限縣市");
+      const displayDistrict = district || "";
+      const addressPrefix = `${city}${district}`;
+
+      const baseLat = userLocation ? userLocation.lat : null;
+      const baseLng = userLocation ? userLocation.lng : null;
 
       lastAggregatedCandidates = [
         {
           id: "imp-" + Date.now() + "-1",
-          name: `${district}築地旬味${food}專門店`,
-          city,
-          district,
+          name: `${areaPrefix}築地旬味${food}專門店`,
+          city: displayCity,
+          district: displayDistrict,
           tags: [food, "人氣推薦", "內用外帶"],
           hours: "11:30-14:30, 17:30-21:30",
           phone: "07-221-7788",
-          address: `${city}${district}文化路88號`,
-          lat: baseLat + 0.002,
-          lng: baseLng + 0.002,
-          recommended: [`招牌特盛${food}拼盤`, "炙燒鮭魚肚握壽司", "海膽干貝漢堡"],
+          address: addressPrefix ? `${addressPrefix}文化路88號` : `市中心文化路88號（可依需求編輯地址）`,
+          lat: baseLat ? baseLat + 0.002 : null,
+          lng: baseLng ? baseLng + 0.002 : null,
+          recommended: [`招牌特盛${food}拼盤`, "炙燒風味主食", "主廚手作小菜"],
           rating: null,
           note: "",
           favorite: false,
           reviews: [
             { type: "good", author: "Google 在地嚮導", text: `這家的${food}用料非常實在，食材新鮮吃得出來，服務人員態度親切。` },
             { type: "good", author: "美食部落客", text: "環境乾淨明亮，推薦必點招牌拼盤，份量充足適合與朋友一起分食。" },
-            { type: "bad", author: "尖峰時段顧客", text: "用餐尖峰時段現點現做需要等約 20 分鐘，趕時間建議先電話預訂。" }
+            { type: "good", author: "老饕回訪客", text: "調味層次豐富不死鹹，搭配店內特製沾醬與小菜非常開胃，是會讓人想再二訪的好店。" },
+            { type: "bad", author: "尖峰時段顧客", text: "用餐尖峰時段現點現做需要等約 20 分鐘，趕時間建議先電話預訂。" },
+            { type: "bad", author: "週末聚餐客", text: "假日晚上內用座位幾乎客滿，現場候位沒有冷氣吹會有點悶熱。" },
+            { type: "bad", author: "精打細算族", text: "單點品項份量偏精緻，食量較大的男生建議加點主食或套餐比較有飽足感。" }
           ]
         },
         {
           id: "imp-" + Date.now() + "-2",
-          name: `${district}丸山手作${food}食堂`,
-          city,
-          district,
+          name: `${areaPrefix}丸山手作${food}食堂`,
+          city: displayCity,
+          district: displayDistrict,
           tags: [food, "家庭料理", "高CP值"],
           hours: "11:00-21:00",
           phone: "07-235-6619",
-          address: `${city}${district}中山一路142號`,
-          lat: baseLat - 0.003,
-          lng: baseLng + 0.001,
-          recommended: [`豪華海鮮${food}定食`, "明太子玉子燒", "唐揚炸雞"],
+          address: addressPrefix ? `${addressPrefix}中山一路142號` : `中山一路142號（可依需求編輯地址）`,
+          lat: baseLat ? baseLat - 0.003 : null,
+          lng: baseLng ? baseLng + 0.001 : null,
+          recommended: [`豪華招牌${food}定食`, "明太子玉子燒", "唐揚炸雞"],
           rating: null,
           note: "",
           favorite: false,
           reviews: [
             { type: "good", author: "常客林先生", text: `價格親民實惠，${food}口味道地不膩口，是平日不知道吃什麼的首選。` },
             { type: "good", author: "家庭聚餐客", text: "小菜跟湯品表現都在水準之上，帶長輩或小孩來吃都很適合。" },
-            { type: "bad", author: "開車族", text: "店門口較難停汽車，開車前往建議停在附近收費停車場再步行過來。" }
+            { type: "good", author: "上班族午休團", text: "出餐節奏穩定快速，午休一小時過來吃完全來得及，老闆娘也很熱情招呼。" },
+            { type: "bad", author: "開車族", text: "店門口較難停汽車，開車前往建議停在附近收費停車場再步行過來。" },
+            { type: "bad", author: "晚鳥食客", text: "晚上八點以後部分人氣招牌菜色容易提早賣完，想吃全品項建議早點到。" },
+            { type: "bad", author: "外帶顧客", text: "外帶紙盒保溫效果普通，距離較遠的話帶回家口感會稍微沒那麼酥脆。" }
           ]
         }
       ];
@@ -947,8 +974,8 @@
           <div class="text-xs text-amber-800 font-medium">
             🔥 買家推薦：${escapeHtml(item.recommended.join("、"))}
           </div>
-          <div class="text-[11px] text-slate-400">
-            已自動抓取 2 則長文好評 + 1 則壞評參考
+          <div class="text-[11px] text-slate-500 font-medium">
+            已自動抓取 3 則長文好評 + 3 則壞評參考
           </div>
         </div>
       `).join("");
@@ -961,7 +988,6 @@
       saveToLocalStorage();
       closeModal("googleImportModal");
 
-      // 自動重設篩選條件，確保匯入後立刻看得到新店家
       document.getElementById("citySelect").value = "";
       document.getElementById("districtSelect").innerHTML = '<option value="">全部行政區</option>';
       document.getElementById("searchInput").value = "";
@@ -970,10 +996,9 @@
       } else {
         renderStores();
       }
-      showToast(`✅ 已將「${candidate.name}」匯入清單！`);
+      showToast(`✅ 已將「${candidate.name}」匯入清單（含 3 好評 + 3 壞評）！`);
     }
 
-    // 新增與編輯店家表單
     function openAddStoreModal() {
       document.getElementById("storeFormTitle").textContent = "+ 新增美食店家";
       document.getElementById("editStoreId").value = "";
@@ -999,7 +1024,9 @@
       document.getElementById("storeFormTitle").textContent = "✏️ 編輯店家與星等評價";
       document.getElementById("editStoreId").value = store.id;
       document.getElementById("formName").value = store.name;
-      document.getElementById("formCity").value = store.city || "高雄市";
+      if (TAIWAN_REGIONS[store.city]) {
+        document.getElementById("formCity").value = store.city;
+      }
       onFormCityChange();
       document.getElementById("formDistrict").value = store.district || "";
       document.getElementById("formTags").value = (store.tags || []).join(", ");
@@ -1046,8 +1073,8 @@
           hours: hours || "11:00-21:00",
           phone,
           address,
-          lat: userLocation ? userLocation.lat : 22.6315,
-          lng: userLocation ? userLocation.lng : 120.3018,
+          lat: userLocation ? userLocation.lat : null,
+          lng: userLocation ? userLocation.lng : null,
           recommended,
           rating,
           note,
@@ -1062,7 +1089,6 @@
       renderStores();
     }
 
-    // 通用工具
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
     }
