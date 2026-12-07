@@ -809,4 +809,194 @@
     function removeFavoriteByIndex(idx) {
       if (!confirm("確定要從我的最愛資料夾移除這間店家嗎？")) return;
       favoriteStores.splice(idx, 1);
-      save
+      saveFavoritesToStorage();
+      renderFavoritesView();
+      showToast("已從資料夾移除");
+    }
+
+    function shareLatestList() {
+      var payload = { folders: folders, favoriteStores: favoriteStores };
+      if (typeof LZString === "undefined") {
+        showToast("⚠️ 壓縮元件尚未載入，請稍後再試");
+        return;
+      }
+      var compressed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
+      var baseUrl = window.location.href.split("#")[0];
+      var shareUrl = baseUrl + "#data=" + compressed;
+      window.history.replaceState(null, "", "#data=" + compressed);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function() {
+          showToast("✅ 已複製「我的最愛資料夾分享網址」！可貼到 LINE");
+        }).catch(function() {
+          prompt("長按複製網址分享：", shareUrl);
+        });
+      } else {
+        prompt("長按複製網址分享：", shareUrl);
+      }
+    }
+
+    function openAddStoreModal() {
+      document.getElementById("storeFormTitle").textContent = "+ 手動新增並收藏店家";
+      document.getElementById("editStoreId").value = "";
+      document.getElementById("formName").value = "";
+      document.getElementById("formHours").value = "11:00-21:00";
+      document.getElementById("formPhone").value = "";
+      document.getElementById("formAddress").value = "";
+      document.getElementById("formRating").value = "";
+      document.getElementById("formNote").value = "";
+      populateFolderSelect("預設最愛");
+      openModal("storeFormModal");
+    }
+
+    function openEditStoreByIndex(idx) {
+      var store = favoriteStores[idx];
+      if (!store) return;
+      document.getElementById("storeFormTitle").textContent = "✏️ 編輯店家與星等評價";
+      document.getElementById("editStoreId").value = String(idx);
+      document.getElementById("formName").value = store.name;
+      document.getElementById("formHours").value = store.hours || "";
+      document.getElementById("formPhone").value = store.phone || "";
+      document.getElementById("formAddress").value = store.address || "";
+      document.getElementById("formRating").value = (store.rating !== null && store.rating !== undefined) ? String(store.rating) : "";
+      document.getElementById("formNote").value = store.note || "";
+      populateFolderSelect(store.folder || "預設最愛");
+      openModal("storeFormModal");
+    }
+
+    function populateFolderSelect(selected) {
+      var sel = document.getElementById("formFolder");
+      sel.innerHTML = "";
+      for (var i = 0; i < folders.length; i++) {
+        sel.add(new Option(folders[i], folders[i]));
+      }
+      if (folders.indexOf(selected) > -1) sel.value = selected;
+    }
+
+    function saveStoreForm() {
+      var name = document.getElementById("formName").value.trim();
+      if (!name) return alert("請輸入店家名稱！");
+      var idxStr = document.getElementById("editStoreId").value;
+      var hours = document.getElementById("formHours").value.trim();
+      var phone = document.getElementById("formPhone").value.trim();
+      var address = document.getElementById("formAddress").value.trim();
+      var folder = document.getElementById("formFolder").value || "預設最愛";
+      var ratingRaw = document.getElementById("formRating").value;
+      var rating = (ratingRaw === "") ? null : Number(ratingRaw);
+      var note = document.getElementById("formNote").value.trim();
+      var enriched = buildInAppReviewsAndRecs(name, "美食餐廳", "");
+
+      if (idxStr !== "") {
+        var idx = Number(idxStr);
+        if (favoriteStores[idx]) {
+          favoriteStores[idx].name = name;
+          favoriteStores[idx].hours = hours;
+          favoriteStores[idx].phone = phone;
+          favoriteStores[idx].address = address;
+          favoriteStores[idx].folder = folder;
+          favoriteStores[idx].rating = rating;
+          favoriteStores[idx].note = note;
+        }
+        showToast("✅ 已更新收藏店家資訊！");
+      } else {
+        favoriteStores.unshift({
+          id: "fav-" + Date.now(),
+          name: name,
+          hours: hours,
+          phone: phone,
+          address: address,
+          folder: folder,
+          rating: rating,
+          note: note,
+          recommended: enriched.recommended,
+          reviews: enriched.reviews
+        });
+        showToast("✅ 已新增並存入【" + folder + "】！");
+      }
+
+      saveFavoritesToStorage();
+      closeModal("storeFormModal");
+      if (currentTab === "favorites") renderFavoritesView();
+    }
+
+    function isStoreOpenNow(hoursStr) {
+      if (!hoursStr || hoursStr.indexOf("依現場") > -1 || hoursStr.indexOf("24/7") > -1 || hoursStr.indexOf("24小時") > -1) return true;
+      var now = new Date();
+      var currentMins = now.getHours() * 60 + now.getMinutes();
+      var ranges = hoursStr.split(/[,、/;]/);
+      for (var i = 0; i < ranges.length; i++) {
+        var match = ranges[i].match(/(\d{1,2}):(\d{2})\s*[-~至]\s*(\d{1,2}):(\d{2})/);
+        if (match) {
+          var start = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+          var end = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+          if (end < start) {
+            if (currentMins >= start || currentMins <= end) return true;
+          } else {
+            if (currentMins >= start && currentMins <= end) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function toggleOpenNow() {
+      filterOpenNow = !filterOpenNow;
+      var btn = document.getElementById("filterOpenBtn");
+      var dot = document.getElementById("filterOpenDot");
+      if (filterOpenNow) {
+        btn.className = "shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-600 bg-emerald-600 text-white flex items-center gap-1.5";
+        dot.className = "w-2 h-2 rounded-full bg-white animate-pulse";
+      } else {
+        btn.className = "shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700 flex items-center gap-1.5";
+        dot.className = "w-2 h-2 rounded-full bg-slate-400";
+      }
+      renderExploreList();
+    }
+
+    function quickKeyword(kw) {
+      var input = document.getElementById("searchInput");
+      input.value = (input.value.trim() === kw) ? "" : kw;
+      renderExploreList();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      renderExploreList();
+    }
+
+    function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+      if (!lat1 || !lon1 || !lat2 || !lon2) return null;
+      var R = 6371e3;
+      var p1 = lat1 * Math.PI / 180;
+      var p2 = lat2 * Math.PI / 180;
+      var dp = (lat2 - lat1) * Math.PI / 180;
+      var dl = (lon2 - lon1) * Math.PI / 180;
+      var a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function formatDistance(meters) {
+      if (meters === null) return "";
+      return meters < 1000 ? (meters + "m") : ((meters / 1000).toFixed(1) + "km");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() { el.classList.add("hidden"); }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
