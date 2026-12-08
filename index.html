@@ -92,29 +92,29 @@
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-black text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
-            步驟 2：輸入食物（店名＋菜單雙比對）＆ 預算設定
+            步驟 2：輸入小吃／烤鴨／甜點／飲料／果汁（菜單雙比對）
           </span>
           <button type="button" id="btnOpenWheel" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-sm">
-            🎡 不知道吃什麼？美食轉盤
+            🎡 美食・小吃・飲料轉盤
           </button>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input type="text" id="searchInput" placeholder="🔍 輸入餐點或店名，如：鱸魚湯、鍋燒、牛肉麵..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
+            <input type="text" id="searchInput" placeholder="🔍 搜小吃、烤鴨、豆花、珍珠奶茶、木瓜牛奶、50嵐..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
             <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">清除</button>
           </div>
           <select id="budgetSelect" class="bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl px-3 py-2.5 text-xs font-black">
             <option value="">💰 全部預算</option>
-            <option value="1">💰 $ 150元以內（平價小吃）</option>
+            <option value="1">💰 $ 150元以內（小吃／飲料／甜點）</option>
             <option value="2">💰 $$ 150–400元（日常餐館）</option>
-            <option value="3">💰 $$$ 400元以上（聚餐大餐）</option>
+            <option value="3">💰 $$$ 400元以上（聚餐／烤鴨全隻）</option>
           </select>
         </div>
 
         <div class="flex gap-2">
           <button type="button" id="btnAutoFetchArea" class="flex-1 bg-indigo-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
-            🌐 自動抓此區真實店家
+            🌐 自動抓此區餐廳／飲料／甜點店
           </button>
           <button type="button" id="btnOpenAddModal" class="flex-1 bg-orange-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
             ＋ 新增店家
@@ -131,7 +131,7 @@
           </div>
           <p class="text-[11px] text-emerald-800 font-bold" id="matchBreakdownText"></p>
 
-          <!-- 新增：菜單找尋到的店家直接條列區 -->
+          <!-- 菜單找尋到的店家直接條列區 -->
           <div class="bg-white rounded-xl border border-emerald-200 p-2.5 space-y-2">
             <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <span class="font-black text-slate-800" id="menuMatchedListTitle">📋 菜單找尋到的店家</span>
@@ -143,7 +143,7 @@
           </div>
         </div>
 
-        <!-- 快速篩選與避雷過濾列 -->
+        <!-- 快速篩選與全品類快捷標籤列 -->
         <div class="flex items-center gap-2 overflow-x-auto pt-1" id="quickChipsBar">
           <button type="button" id="filterOpenBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
             ● 僅顯示營業中
@@ -154,24 +154,30 @@
           <button type="button" id="filterTopRatedBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
             ⭐ 僅看 4 星以上愛店
           </button>
+          <button type="button" data-kw="烤鴨" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900">🦆 烤鴨</button>
+          <button type="button" data-kw="台灣小吃" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-100 text-orange-900">🍢 台灣小吃</button>
+          <button type="button" data-kw="甜點" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-pink-100 text-pink-900">🍧 甜點冰品</button>
+          <button type="button" data-kw="飲料" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-100 text-sky-900">🧋 飲料店</button>
+          <button type="button" data-kw="果汁" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-lime-100 text-lime-900">🥤 果汁店</button>
           <button type="button" data-kw="鱸魚湯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🐟 鱸魚湯</button>
           <button type="button" data-kw="鍋燒" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍲 鍋燒</button>
-          <button type="button" data-kw="壽司" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍣 壽司</button>
-          <button type="button" data-kw="拉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍜 拉麵</button>
+          <button type="button" data-kw="豆花" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍮 豆花</button>
+          <button type="button" data-kw="珍珠奶茶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🧋 珍奶</button>
+          <button type="button" data-kw="木瓜牛奶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥭 木瓜牛奶</button>
+          <button type="button" data-kw="鹹酥雞" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍗 鹹酥雞</button>
           <button type="button" data-kw="牛肉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥩 牛肉麵</button>
           <button type="button" data-kw="火鍋" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥘 火鍋</button>
-          <button type="button" data-kw="宵夜" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🌙 宵夜</button>
         </div>
       </div>
     </section>
 
     <div class="flex items-center justify-between px-1">
       <p class="text-xs font-bold text-slate-600" id="resultCountText">共找到 0 間符合條件的店家</p>
-      <span class="text-xs font-bold text-emerald-700">全台灣 368 區圖資支援</span>
+      <span class="text-xs font-bold text-emerald-700">全台灣 368 區・小吃／甜點／飲品全支援</span>
     </div>
 
     <div id="loadingIndicator" class="hidden bg-white rounded-2xl border border-blue-200 p-6 text-center space-y-2">
-      <p class="text-xs font-bold text-blue-700" id="loadingStatusText">正在自動抓取周邊真實餐廳與小吃店...</p>
+      <p class="text-xs font-bold text-blue-700" id="loadingStatusText">正在自動抓取周邊真實餐廳、小吃、飲料與甜點店...</p>
     </div>
 
     <div id="exploreStoreList" class="space-y-4"></div>
@@ -261,26 +267,37 @@
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
 
-  <!-- 美食轉盤彈窗 -->
+  <!-- 美食轉盤彈窗（支援全分類切換：正餐＋小吃＋甜點＋飲料果汁＋自訂） -->
   <div id="wheelModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-4 text-center">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-3.5 text-center">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-black text-slate-800">🎡 不知道吃什麼？美食大轉盤</h3>
+        <h3 class="text-base font-black text-slate-800">🎡 美食・小吃・甜點・飲料大轉盤</h3>
         <button type="button" data-close="wheelModal" class="text-slate-400 font-bold px-2">✕</button>
       </div>
 
-      <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
-        <button type="button" id="wheelModeDefault" class="flex-1 py-1.5 rounded-lg bg-white text-orange-600 shadow-xs">
-          🍱 內建 48 種台灣美食
+      <!-- 轉盤主題分類切換 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-xl text-[11px] font-bold">
+        <button type="button" data-wheel-cat="all" class="wheel-cat-btn py-1.5 rounded-lg bg-white text-orange-600 shadow-xs">
+          🍱 全部綜合
         </button>
-        <button type="button" id="wheelModeCustom" class="flex-1 py-1.5 rounded-lg text-slate-600">
-          📝 自訂轉盤候選名單
+        <button type="button" data-wheel-cat="snack" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🍢 台灣小吃
+        </button>
+        <button type="button" data-wheel-cat="dessert" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🍧 甜點冰品
+        </button>
+        <button type="button" data-wheel-cat="drink" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🧋 飲料果汁
         </button>
       </div>
 
+      <button type="button" id="wheelModeCustom" class="w-full py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+        📝 切換自訂轉盤候選名單
+      </button>
+
       <div id="customWheelPanel" class="hidden text-left space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
-        <label class="font-bold text-slate-700 block">輸入今晚猶豫的店家或料理（用逗號或換行分隔）：</label>
-        <textarea id="customWheelInput" rows="3" placeholder="例如：鱸魚湯, 鍋燒意麵, 壽司, 牛肉麵, 鹹酥雞" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-xs"></textarea>
+        <label class="font-bold text-slate-700 block">輸入今晚猶豫的店家、小吃、甜點或飲料（逗號或換行分隔）：</label>
+        <textarea id="customWheelInput" rows="3" placeholder="例如：脆皮烤鴨, 鱸魚湯, 綜合豆花, 珍珠奶茶, 木瓜牛奶" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-xs"></textarea>
         <button type="button" id="btnApplyCustomWheel" class="w-full bg-slate-800 text-white font-bold py-2 rounded-xl">
           更新轉盤選項
         </button>
@@ -292,7 +309,7 @@
       </div>
 
       <div id="wheelResultBox" class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1">
-        <p class="text-xs text-amber-700 font-bold">今天命定餐點：</p>
+        <p class="text-xs text-amber-700 font-bold">今天命定品項：</p>
         <p id="wheelResultText" class="text-xl font-black text-orange-600">按下下方按鈕開始旋轉！</p>
       </div>
 
@@ -301,7 +318,7 @@
           🎲 開始旋轉
         </button>
         <button type="button" id="btnApplyWheelFood" class="hidden flex-1 bg-emerald-600 text-white font-black py-3 rounded-xl shadow-md text-sm">
-          🔍 立刻搜尋此食物
+          🔍 立刻搜尋菜單店家
         </button>
       </div>
     </div>
@@ -348,9 +365,9 @@
         <div>
           <label class="font-bold block mb-1">平均預算等級</label>
           <select id="formBudget" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="1">$ 150元以內（平價）</option>
-            <option value="2">$$ 150–400元（一般）</option>
-            <option value="3">$$$ 400元以上（聚餐）</option>
+            <option value="1">$ 150元以內（小吃／飲料／甜點）</option>
+            <option value="2">$$ 150–400元（日常餐館）</option>
+            <option value="3">$$$ 400元以上（聚餐／烤鴨）</option>
           </select>
         </div>
         <div>
@@ -367,8 +384,8 @@
         <input type="text" id="formAddress" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="font-bold block mb-1">店內供應菜單餐點（逗號分隔，搜尋食物會直接比對）</label>
-        <input type="text" id="formTags" placeholder="薑絲鱸魚湯, 肉燥飯, 海產粥, 鍋燒麵" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <label class="font-bold block mb-1">店內供應菜單餐點（逗號分隔，搜尋食物／飲料／甜點會直接比對）</label>
+        <input type="text" id="formTags" placeholder="脆皮烤鴨, 薑絲鱸魚湯, 珍珠奶茶, 綜合豆花, 木瓜牛奶" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
         <label class="font-bold block mb-1">Google 菜單 / 外送菜單網址（選填）</label>
@@ -446,21 +463,50 @@
       '台南市中西區': [22.9922, 120.1972]
     };
 
-    var DEFAULT_WHEEL_FOODS = [
-      '鍋燒意麵', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯', '控肉飯',
-      '排骨便當', '雞腿便當', '水餃鍋貼', '小籠包', '陽春麵', '麻醬麵',
-      '台南牛肉湯', '鱔魚意麵', '鴨肉飯', '當歸鴨', '海產粥', '鹹酥雞',
-      '東山鴨頭', '碳烤串燒', '加熱滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
-      '彰化肉圓', '手工潤餅', '壽司刺身', '日式拉麵', '日式咖哩飯', '炸豬排定食',
-      '牛丼親子丼', '讚岐烏龍麵', '章魚燒', '韓式炸雞', '石鍋拌飯', '韓式部隊鍋',
-      '泰式打拋豬', '海南雞飯', '越南牛肉河粉', '個人小火鍋', '麻辣燙', '薑母鴨',
-      '藥燉羊肉爐', '平價鐵板燒', '台式牛排', '義大利麵', '早午餐拼盤', '手工蛋餅'
+    // 擴充：台灣小吃＋烤鴨＋甜點冰品＋飲料店＋果汁店完整轉盤題庫
+    var WHEEL_SETS = {
+      snack: [
+        '脆皮烤鴨', '鍋燒意麵', '鱸魚湯', '肉燥飯', '雞肉飯', '控肉飯',
+        '鹹酥雞', '東山鴨頭', '加熱滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
+        '彰化肉圓', '手工潤餅', '割包四神湯', '筒仔米糕', '台南碗粿', '台南牛肉湯',
+        '鱔魚意麵', '鴨肉飯', '當歸鴨麵線', '海產粥', '黑白切米粉湯', '土魠魚羹',
+        '肉羹魷魚羹', '水餃鍋貼', '小籠湯包', '藥燉排骨', '蔥油餅', '鼎邊趖'
+      ],
+      dessert: [
+        '綜合豆花', '黑糖刨冰', '芒果雪花冰', '嫩仙草凍', '檸檬愛玉冰', '紅豆湯圓',
+        '燒仙草', '客家麻糬', '車輪餅紅豆餅', '脆皮雞蛋糕', 'QQ地瓜球', '冰火菠蘿油',
+        '葡式蛋撻', '脆皮泡芙', '提拉米蘇', '千層蛋糕', '舒芙蕾鬆餅', '日式鯛魚燒',
+        '鮮奶酪布丁', '港式芝麻糊', '古早味杏仁茶', '銀耳蓮子湯', '芋圓地瓜圓', '糖葫蘆'
+      ],
+      drink: [
+        '珍珠奶茶', '四季春青茶', '烏龍鮮奶茶', '黑糖波霸鮮奶', '滿杯水果茶', '楊枝甘露',
+        '多多綠茶', '冬瓜檸檬', '古早味紅茶', '仙草甘茶', '傳統青草茶', '木瓜牛奶',
+        '現打西瓜汁', '鮮榨柳橙汁', '綜合新鮮果汁', '酪梨布丁牛奶', '甘蔗青茶', '翡翠檸檬',
+        '綠豆沙牛奶', '芋頭鮮奶', '百香雙響炮', '桂花烏龍茶', '紅豆紫米鮮奶', '奇異果汁'
+      ]
+    };
+
+    WHEEL_SETS.all = [
+      '脆皮烤鴨', '鍋燒意麵', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯',
+      '排骨便當', '水餃鍋貼', '小籠包', '台南牛肉湯', '鴨肉飯', '海產粥',
+      '鹹酥雞', '加熱滷味', '臭豆腐', '大腸麵線', '蚵仔煎', '彰化肉圓',
+      '割包四神湯', '筒仔米糕', '壽司刺身', '日式拉麵', '韓式炸雞', '個人小火鍋',
+      '平價鐵板燒', '早午餐拼盤', '綜合豆花', '黑糖刨冰', '嫩仙草凍', '車輪餅紅豆餅',
+      '脆皮雞蛋糕', 'QQ地瓜球', '千層蛋糕', '珍珠奶茶', '四季春青茶', '水果茶',
+      '黑糖波霸鮮奶', '楊枝甘露', '木瓜牛奶', '現打西瓜汁', '綜合新鮮果汁', '綠豆沙牛奶'
     ];
 
-    var activeWheelFoods = DEFAULT_WHEEL_FOODS.slice();
+    var activeWheelFoods = WHEEL_SETS.all.slice();
     var WHEEL_COLORS = ['#f97316', '#fbbf24', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#14b8a6'];
 
+    // 全面擴充：台灣小吃＋烤鴨＋正餐＋甜點＋飲料店＋飲料類＋果汁店 菜單語意關聯庫
     var MENU_SYNONYMS = {
+      // 烤鴨與鴨肉類
+      '烤鴨': ['片皮鴨', '鴨肉', '燒臘', '港式', '烤鴨三吃', '北京烤鴨', '櫻桃鴨', '台菜', '熱炒', '便當'],
+      '鴨肉': ['烤鴨', '當歸', '冬粉', '小吃', '飯', '薑母鴨', '燒臘'],
+      // 台灣小吃與主食
+      '台灣小吃': ['小吃', '肉燥飯', '麵線', '臭豆腐', '蚵仔煎', '肉圓', '滷味', '鹹酥雞', '黑白切', '米糕', '碗粿', '羹', '米粉湯', '魚湯'],
+      '小吃': ['台灣小吃', '肉燥飯', '麵', '湯', '滷味', '水餃', '便當', '黑白切', '米糕', '羹'],
       '鱸魚湯': ['魚湯', '海產', '海鮮', '虱目魚', '粥', '小吃', '熱炒', '台菜', '魚肚', '鮮魚'],
       '魚湯': ['鱸魚', '海產', '海鮮', '虱目魚', '粥', '小吃', '熱炒'],
       '鍋燒': ['麵', '意麵', '烏龍', '小吃', '宵夜', '早餐', '飲料', '茶飲'],
@@ -469,33 +515,57 @@
       '肉燥飯': ['魯肉飯', '滷肉飯', '小吃', '便當', '麵', '魚湯', '控肉'],
       '雞肉飯': ['火雞肉', '小吃', '便當', '鴨肉'],
       '控肉飯': ['爌肉', '便當', '小吃', '肉燥'],
-      '便當': ['排骨', '雞腿', '快餐', '自助餐', '池上', '燒臘'],
+      '便當': ['排骨', '雞腿', '快餐', '自助餐', '池上', '燒臘', '烤鴨'],
       '水餃': ['鍋貼', '麵', '八方', '北方', '小吃'],
       '小籠包': ['湯包', '蒸餃', '豆漿', '早餐', '點心'],
-      '鴨肉': ['當歸', '冬粉', '小吃', '飯'],
       '海產粥': ['海鮮', '海產', '魚湯', '鱸魚', '熱炒', '粥'],
-      '鹹酥雞': ['鹽酥雞', '炸物', '雞排', '宵夜'],
-      '滷味': ['加熱滷味', '東山鴨頭', '小吃', '宵夜'],
+      '鹹酥雞': ['鹽酥雞', '炸物', '雞排', '宵夜', '小吃'],
+      '滷味': ['加熱滷味', '東山鴨頭', '小吃', '宵夜', '黑白切'],
+      '臭豆腐': ['大腸麵線', '麵線', '小吃', '夜市', '炸物'],
+      '麵線': ['大腸麵線', '蚵仔麵線', '臭豆腐', '小吃', '早餐'],
+      '蚵仔煎': ['花枝煎', '小吃', '夜市', '海產', '羹'],
+      '肉圓': ['彰化肉圓', '清蒸肉圓', '四神湯', '碗粿', '小吃'],
+      '割包': ['刈包', '四神湯', '米糕', '碗粿', '小吃'],
+      '米糕': ['筒仔米糕', '碗粿', '四神湯', '肉燥飯', '小吃'],
+      '羹': ['肉羹', '魷魚羹', '土魠魚羹', '米粉', '小吃'],
       '壽司': ['日本', '日式', '生魚片', '刺身', '丼', '料理', '居酒屋'],
       '拉麵': ['日本', '日式', '麵', '豚骨', '料理'],
-      '咖哩': ['日式', '豬排', '簡餐', '洋食'],
-      '丼飯': ['日式', '牛丼', '親子丼', '豬排', '料理'],
-      '韓式': ['韓國', '炸雞', '石鍋', '部隊鍋', '烤肉', '豆腐鍋'],
-      '泰式': ['泰國', '打拋', '椒麻雞', '南洋', '異國'],
-      '河粉': ['越南', '越式', '南洋', '小吃'],
       '火鍋': ['鍋', '涮涮', '麻辣', '薑母鴨', '羊肉爐', '臭臭鍋'],
-      '牛排': ['鐵板燒', '排餐', '西餐', '夜市'],
-      '義大利麵': ['義式', '焗烤', '燉飯', '早午餐', '咖啡'],
-      '早午餐': ['早餐', '蛋餅', '吐司', '漢堡', '咖啡', '輕食'],
-      '蛋餅': ['早餐', '早午餐', '豆漿', '吐司', '漢堡'],
-      '宵夜': ['豆漿', '永和', '串燒', '鹹酥雞', '滷味', '熱炒', '小吃', '鍋燒']
+      '宵夜': ['豆漿', '永和', '串燒', '鹹酥雞', '滷味', '熱炒', '小吃', '鍋燒'],
+      // 甜點類
+      '甜點': ['豆花', '刨冰', '挫冰', '雪花冰', '仙草', '愛玉', '蛋糕', '咖啡', '烘焙', '車輪餅', '紅豆餅', '雞蛋糕', '甜湯', '冰品', '鬆餅', '泡芙', '麻糬'],
+      '豆花': ['甜點', '冰品', '仙草', '愛玉', '紅豆湯', '甜湯', '粉圓', '芋圓'],
+      '刨冰': ['挫冰', '雪花冰', '冰品', '甜點', '豆花', '芒果冰', '仙草'],
+      '冰品': ['刨冰', '雪花冰', '冰淇淋', '豆花', '仙草', '愛玉', '甜點'],
+      '仙草': ['嫩仙草', '燒仙草', '豆花', '愛玉', '甜點', '冰品', '飲料'],
+      '愛玉': ['檸檬愛玉', '豆花', '仙草', '冰品', '甜點', '飲料'],
+      '蛋糕': ['甜點', '咖啡', '烘焙', '麵包', '千層', '泡芙', '下午茶'],
+      '車輪餅': ['紅豆餅', '雞蛋糕', '地瓜球', '甜點', '小吃', '下午茶'],
+      '雞蛋糕': ['車輪餅', '紅豆餅', '地瓜球', '甜點', '小吃', '下午茶'],
+      '地瓜球': ['雞蛋糕', '車輪餅', '夜市', '小吃', '甜點'],
+      // 飲料店與飲料類
+      '飲料': ['手搖', '茶飲', '奶茶', '青茶', '紅茶', '綠茶', '烏龍', '50嵐', '清心', '麻古', '可不可', '迷客夏', '得正', '茶湯會', 'CoCo', '大苑子', '一沐日', '龜記', '咖啡', '果汁'],
+      '飲料店': ['飲料', '手搖', '茶飲', '50嵐', '清心', '麻古', '可不可', '迷客夏', '得正', '茶湯會', 'CoCo', '大苑子', '一沐日', '龜記', '萬波', '五桐號'],
+      '手搖': ['飲料', '飲料店', '茶飲', '奶茶', '青茶', '水果茶', '珍奶'],
+      '珍珠奶茶': ['珍奶', '波霸奶茶', '奶茶', '手搖', '飲料', '飲料店', '50嵐', '春水堂', '迷客夏'],
+      '奶茶': ['珍珠奶茶', '鮮奶茶', '拿鐵', '手搖', '飲料', '飲料店', '紅茶'],
+      '青茶': ['四季春', '烏龍', '綠茶', '紅茶', '茶飲', '飲料', '飲料店'],
+      '水果茶': ['百香', '檸檬', '柳橙', '葡萄柚', '麻古', '大苑子', '飲料', '果汁'],
+      '楊枝甘露': ['芒果', '麻古', '大苑子', '飲料', '冰品', '甜點'],
+      '綠豆沙': ['綠豆沙牛奶', '冰沙', '飲料', '果汁', '甜湯'],
+      // 果汁店與鮮果汁類
+      '果汁': ['果汁店', '木瓜牛奶', '西瓜汁', '柳橙汁', '酪梨牛奶', '綜合果汁', '甘蔗汁', '檸檬汁', '現打', '大苑子', '飲料'],
+      '果汁店': ['果汁', '木瓜牛奶', '西瓜汁', '酪梨牛奶', '現打果汁', '水果', '大苑子', '飲料'],
+      '木瓜牛奶': ['果汁', '果汁店', '西瓜汁', '酪梨牛奶', '綠豆沙牛奶', '現打', '夜市'],
+      '西瓜汁': ['果汁', '果汁店', '木瓜牛奶', '柳橙汁', '現打', '飲料'],
+      '酪梨牛奶': ['果汁', '果汁店', '木瓜牛奶', '現打', '飲料']
     };
 
     var COUPLE_QUIZZES = [
-      { q: '今晚想吃「熱呼呼有湯的」還是「重口味香噴噴的」？', a: '熱呼呼湯麵／魚湯', kwA: '鱸魚湯', b: '重口味燒肉／熱炒', kwB: '牛肉麵' },
-      { q: '今天的約會預算想走「平價銅板小吃」還是「精緻日韓料理」？', a: '平價台式小吃', kwA: '鍋燒', b: '精緻日式料理', kwB: '壽司' },
-      { q: '現在肚子餓的程度是「想大口吃肉飽到天靈蓋」還是「清爽無負擔」？', a: '大口吃肉火鍋／牛排', kwA: '火鍋', b: '清爽魚湯／粥品', kwB: '鱸魚湯' },
-      { q: '宵夜或晚餐想吃「麵食類」還是「米飯類」？', a: 'Q彈麵食（拉麵／鍋燒）', kwA: '拉麵', b: '香噴噴飯食（丼飯／肉燥）', kwB: '丼飯' }
+      { q: '今晚想吃「熱呼呼有湯的」還是「重口味香噴噴的」？', a: '熱呼呼湯麵／魚湯', kwA: '鱸魚湯', b: '脆皮烤鴨／牛肉麵', kwB: '烤鴨' },
+      { q: '飯後散步想來點「古早味甜點冰品」還是「清爽手搖／現打果汁」？', a: '綜合豆花／刨冰甜點', kwA: '豆花', b: '手搖飲料／木瓜牛奶', kwB: '果汁' },
+      { q: '今天的約會路線想走「台灣在地小吃巡禮」還是「精緻日韓料理」？', a: '台灣小吃（鹹酥雞／肉圓）', kwA: '台灣小吃', b: '精緻日式料理', kwB: '壽司' },
+      { q: '下午茶時間想喝「濃郁珍珠奶茶」還是「新鮮現打水果茶／果汁」？', a: '珍珠奶茶／鮮奶茶', kwA: '珍珠奶茶', b: '水果茶／現打果汁', kwB: '果汁' }
     ];
 
     var ENDPOINTS = [
@@ -507,7 +577,11 @@
     var SEEDS = [
       { id: 's1', name: '新興區築地旬味鍋燒麵專門店', city: '高雄市', district: '新興區', budget: '1', hours: '11:00-14:30, 17:00-21:00', phone: '07-2267788', address: '高雄市新興區文化路88號', tags: ['鍋燒麵', '日式料理', '丼飯'], menuItems: ['原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuUrl: '', lat: 22.6285, lng: 120.3065, rating: null, note: '', favorite: true, folder: '預設最愛' },
       { id: 's2', name: '新興區漁人町極上生魚片壽司', city: '高雄市', district: '新興區', budget: '3', hours: '11:30-14:00, 17:30-21:30', phone: '07-2389911', address: '高雄市新興區六合一路102號', tags: ['壽司', '生魚片', '日式料理'], menuItems: ['炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], menuUrl: '', lat: 22.6319, lng: 120.3082, rating: 5, note: '炙燒鮭魚肚壽司入口即化！', favorite: true, folder: '聚餐口袋' },
-      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', budget: '1', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '海產粥', '肉燥飯', '小吃'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuUrl: '', lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃' }
+      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', budget: '1', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '海產粥', '肉燥飯', '台灣小吃'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuUrl: '', lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃' },
+      { id: 's4', name: '鳳山青年路北平脆皮烤鴨三吃', city: '高雄市', district: '鳳山區', budget: '3', hours: '10:30-19:30', phone: '07-7468899', address: '高雄市鳳山區青年路二段210號', tags: ['烤鴨', '片皮鴨', '烤鴨三吃', '台菜'], menuItems: ['招牌片皮烤鴨', '醬爆炒鴨架', '酸菜鴨架湯', '手工荷葉餅'], menuUrl: '', lat: 22.6355, lng: 120.3485, rating: 5, note: '鴨皮超酥脆，炒鴨架加辣超下飯！', favorite: true, folder: '聚餐口袋' },
+      { id: 's5', name: '三民區古早味手作豆花仙草冰品', city: '高雄市', district: '三民區', budget: '1', hours: '12:00-22:30', phone: '07-3851122', address: '高雄市三民區建工路450號', tags: ['甜點', '豆花', '嫩仙草', '刨冰', '冰品'], menuItems: ['綜合手工豆花', '招牌嫩仙草凍', '黑糖粉圓刨冰', '紅豆湯圓'], menuUrl: '', lat: 22.6488, lng: 120.3242, rating: 4, note: '豆花豆香濃郁，黑糖水不會死甜。', favorite: false, folder: '預設最愛' },
+      { id: 's6', name: '苓雅區鮮果現打木瓜牛奶果汁專賣店', city: '高雄市', district: '苓雅區', budget: '1', hours: '10:00-23:00', phone: '07-3326677', address: '高雄市苓雅區自強三路138號', tags: ['果汁', '果汁店', '木瓜牛奶', '西瓜汁', '飲料'], menuItems: ['招牌木瓜牛奶', '現打西瓜汁', '酪梨布丁牛奶', '綜合新鮮果汁'], menuUrl: '', lat: 22.6165, lng: 120.3015, rating: 5, note: '木瓜牛奶濃醇不加水，現打超新鮮！', favorite: false, folder: '預設最愛' },
+      { id: 's7', name: '左營裕誠路茶韻手搖飲料專賣店', city: '高雄市', district: '左營區', budget: '1', hours: '09:30-22:30', phone: '07-5569900', address: '高雄市左營區裕誠路320號', tags: ['飲料', '飲料店', '手搖', '珍珠奶茶', '四季春青茶', '水果茶'], menuItems: ['黑糖珍珠鮮奶茶', '台灣四季春青茶', '滿杯百香水果茶', '冬瓜檸檬'], menuUrl: '', lat: 22.6652, lng: 120.3045, rating: null, note: '', favorite: false, folder: '預設最愛' }
     ];
 
     var stores = JSON.parse(JSON.stringify(SEEDS));
@@ -584,7 +658,7 @@
         ctx.rotate(start + arc / 2);
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
-        ctx.font = total <= 12 ? 'bold 12px sans-serif' : 'bold 9px sans-serif';
+        ctx.font = total <= 24 ? 'bold 10px sans-serif' : 'bold 8.5px sans-serif';
         ctx.fillText(activeWheelFoods[i], r - 8, 3);
         ctx.restore();
       }
@@ -665,7 +739,7 @@
         }
       } catch (e) {}
       try {
-        var saved = localStorage.getItem('eat_app_stable_v7');
+        var saved = localStorage.getItem('eat_app_stable_v8');
         if (saved) {
           var parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
@@ -678,7 +752,7 @@
 
     function saveStorage() {
       try {
-        localStorage.setItem('eat_app_stable_v7', JSON.stringify({ folders: folders, stores: stores }));
+        localStorage.setItem('eat_app_stable_v8', JSON.stringify({ folders: folders, stores: stores }));
       } catch (e) {}
       var favCount = 0;
       for (var i = 0; i < stores.length; i++) {
@@ -730,7 +804,7 @@
       }
 
       for (var i = 0; i < relatedTerms.length; i++) {
-        if (nameLow.indexOf(relatedTerms[i]) > -1 || tagsLow.indexOf(relatedTerms[i]) > -1) {
+        if (nameLow.indexOf(relatedTerms[i]) > -1 || tagsLow.indexOf(relatedTerms[i]) > -1 || menuLow.indexOf(relatedTerms[i]) > -1) {
           return { matched: true, priority: 3, reason: '📖 關聯菜單可能供應' };
         }
       }
@@ -741,15 +815,15 @@
       var focus = kw || ((store.tags && store.tags.length > 0) ? store.tags[0] : '招牌餐點');
       var recs = (store.menuItems && store.menuItems.length > 0)
         ? store.menuItems
-        : [store.name + '招牌主餐', '主廚推薦' + focus, '人氣必點小菜'];
+        : [store.name + '招牌品項', '主廚／店長推薦' + focus, '人氣必點搭配'];
 
       var goods = [
-        { a: '在地老饕陳先生', t: '「' + store.name + '」份量實在，' + focus + '火候與調味都很穩定，是平日用餐會回訪的店。' },
-        { a: '上班族林小姐', t: '用餐環境乾淨明亮，店員態度親切，價格合理不浮誇，搭配小菜很有飽足感。' },
-        { a: '家庭聚餐王先生', t: '食材新鮮度吃得出來，口味大眾接受度高，一個人吃或帶家人點幾道分食都合適。' }
+        { a: '在地老饕陳先生', t: '「' + store.name + '」份量實在，' + focus + '風味與品質都很穩定，是日常會回訪的店。' },
+        { a: '上班族林小姐', t: '店面乾淨整潔，店員態度親切，價格合理不浮誇，點幾樣招牌很有滿足感。' },
+        { a: '家庭聚餐王先生', t: '食材新鮮度吃得出來，口味大眾接受度高，自己享用或帶家人一起點都合適。' }
       ];
       var bads = [
-        { a: '尖峰時段顧客', t: '中午十二點與晚上六點半用餐尖峰人潮較多，現點現做約需等候 15 至 20 分鐘。' },
+        { a: '尖峰時段顧客', t: '中午十二點與晚上六點半用餐或下午茶尖峰人潮較多，現場製作約需等候 10 至 20 分鐘。' },
         { a: '開車通勤族', t: '周邊路邊汽車格尖峰時段較難找，騎機車前往會方便許多。' },
         { a: '晚場用餐客', t: '部分限量熱門品項接近打烊前容易提早售完，建議不要太晚才過來。' }
       ];
@@ -816,7 +890,7 @@
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">' +
           '<div class="flex flex-wrap items-center gap-3">' +
             '<a href="https://maps.apple.com/?q=' + encodeURIComponent(store.name + ' ' + (store.address || '')) + '" target="_blank" class="text-blue-600 font-bold">🧭 路線導航</a>' +
-            '<a href="' + googleMenuHref + '" target="_blank" class="text-emerald-700 font-bold">📖 查 Google 菜單（有無' + (currentKw ? esc(currentKw) : '此餐') + '）</a>' +
+            '<a href="' + googleMenuHref + '" target="_blank" class="text-emerald-700 font-bold">📖 查 Google 菜單（有無' + (currentKw ? esc(currentKw) : '此項') + '）</a>' +
             (store.menuUrl ? '<a href="' + esc(store.menuUrl) + '" target="_blank" class="text-indigo-700 font-bold">🔗 已綁定官方／Google 菜單</a>' : '') +
           '</div>' +
           '<div class="flex items-center gap-3">' +
@@ -913,7 +987,7 @@
         document.getElementById('matchBreakdownText').textContent = '雙重比對結果：🎯 店名相符 ' + nameMatchCnt + ' 間 ＋ 📋 菜單／關聯供應 ' + menuMatchCnt + ' 間';
 
         // 渲染「菜單找尋到的店家」條列清單
-        document.getElementById('menuMatchedListTitle').textContent = '📋 菜單找尋到的店家（共 ' + list.length + ' 間有「' + rawKw + '」或關聯菜色）';
+        document.getElementById('menuMatchedListTitle').textContent = '📋 菜單找尋到的店家（共 ' + list.length + ' 間有「' + rawKw + '」或關聯品項）';
         var rowsBox = document.getElementById('menuMatchedStoreRows');
         if (list.length === 0) {
           rowsBox.innerHTML = '<div class="py-3 text-center text-slate-500">目前資料庫無相符店家，請點右上角「📖 查 Google 菜單」或按「＋ 收錄 Google 菜單新店」加入！</div>';
@@ -947,7 +1021,7 @@
       var box = document.getElementById('exploreStoreList');
       if (list.length === 0) {
         box.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 text-xs text-slate-600">' +
-          '<p>目前條件下沒有相符店家，請按上方「🌐 自動抓此區真實店家」抓入該鄉鎮市區餐廳，或點「📖 查 Google 菜單」！</p>' +
+          '<p>目前條件下沒有相符店家，請按上方「🌐 自動抓此區餐廳／飲料／甜點店」抓入該區店家，或點「📖 查 Google 菜單」！</p>' +
         '</div>';
         return;
       }
@@ -1035,7 +1109,7 @@
       if (alive.length === 1) {
         var win = alive[0].store;
         banner.className = 'bg-emerald-100 border border-emerald-300 rounded-xl p-3 text-center text-xs font-black text-emerald-900';
-        banner.innerHTML = '🏆 最終約會餐廳出爐：【' + esc(win.name) + '】！ <a href="https://maps.apple.com/?q=' + encodeURIComponent(win.name + ' ' + (win.address || '')) + '" target="_blank" class="underline text-blue-700 ml-1">🧭 立即導航</a>';
+        banner.innerHTML = '🏆 最終約會店家出爐：【' + esc(win.name) + '】！ <a href="https://maps.apple.com/?q=' + encodeURIComponent(win.name + ' ' + (win.address || '')) + '" target="_blank" class="underline text-blue-700 ml-1">🧭 立即導航</a>';
       } else {
         banner.className = 'bg-pink-50 border border-pink-200 rounded-xl p-2.5 text-center text-xs font-black text-pink-800';
         banner.textContent = battleTurn === 1
@@ -1060,7 +1134,7 @@
             '</div>' +
             (alive.length > 1
               ? '<button type="button" data-eliminate="' + k + '" class="shrink-0 bg-rose-100 text-rose-700 font-black px-3 py-2 rounded-xl">❌ 淘汰這間</button>'
-              : '<span class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-xl">🎉 今晚吃這間</span>') +
+              : '<span class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-xl">🎉 今晚選這間</span>') +
           '</div>';
         }
       }
@@ -1110,11 +1184,12 @@
     function fetchNearby(lat, lng, label) {
       var loader = document.getElementById('loadingIndicator');
       loader.classList.remove('hidden');
-      var q = '[out:json][timeout:10];node["amenity"~"restaurant|fast_food|cafe|food_court|ice_cream"](around:2200,' + lat + ',' + lng + ');out 80;';
+      // 同步抓取餐廳、小吃、飲料店、果汁店、甜點烘焙坊
+      var q = '[out:json][timeout:12];(node["amenity"~"restaurant|fast_food|cafe|food_court|ice_cream|juice_bar|bubble_tea"](around:2200,' + lat + ',' + lng + ');node["shop"~"bakery|pastry|tea|coffee|beverages|confectionery"](around:2200,' + lat + ',' + lng + '););out 100;';
 
       function tryEndpoint(idx) {
         if (idx >= ENDPOINTS.length) return Promise.reject();
-        document.getElementById('loadingStatusText').textContent = '正在向第 ' + (idx + 1) + ' 台地圖伺服器抓取【' + label + '】真實店家...';
+        document.getElementById('loadingStatusText').textContent = '正在向第 ' + (idx + 1) + ' 台伺服器抓取【' + label + '】餐廳／小吃／飲料／甜點店...';
         return fetch(ENDPOINTS[idx], { method: 'POST', body: 'data=' + encodeURIComponent(q) })
           .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
           .catch(function() { return tryEndpoint(idx + 1); });
@@ -1136,18 +1211,33 @@
           if (t['addr:city']) addrParts.push(t['addr:city']);
           if (t['addr:district']) addrParts.push(t['addr:district']);
           if (t['addr:street']) addrParts.push(t['addr:street']);
-          var cuisineTag = t.cuisine ? t.cuisine : (t.amenity === 'cafe' ? '咖啡輕食' : '餐廳小吃');
-          var autoBudget = t.amenity === 'fast_food' ? '1' : '2';
+
+          var autoTags = [];
+          if (t.cuisine) autoTags.push(t.cuisine);
+          if (t.amenity === 'ice_cream' || t.shop === 'bakery' || t.shop === 'pastry' || t.shop === 'confectionery' || /豆花|冰|甜點|蛋糕|餅/.test(nm)) {
+            autoTags.push('甜點', '冰品');
+          }
+          if (t.amenity === 'bubble_tea' || t.shop === 'tea' || t.shop === 'beverages' || /茶|飲|嵐|清心|麻古|可不可|迷客夏|得正/.test(nm)) {
+            autoTags.push('飲料', '飲料店', '手搖');
+          }
+          if (t.amenity === 'juice_bar' || /果汁|木瓜牛奶|西瓜汁/.test(nm)) {
+            autoTags.push('果汁', '果汁店', '飲料');
+          }
+          if (autoTags.length === 0) {
+            autoTags.push(t.amenity === 'cafe' ? '咖啡甜點' : '餐廳小吃');
+          }
+
+          var autoBudget = (t.amenity === 'fast_food' || autoTags.indexOf('飲料') > -1 || autoTags.indexOf('甜點') > -1) ? '1' : '2';
           stores.push({
             id: 'osm-' + els[i].id,
             name: nm,
             city: t['addr:city'] || cityV,
             district: t['addr:district'] || distV,
             budget: autoBudget,
-            hours: t.opening_hours || '11:00-21:30（依現場為準）',
+            hours: t.opening_hours || '10:30-21:30（依現場為準）',
             phone: t.phone || '',
             address: addrParts.length > 0 ? addrParts.join('') : (label || '周邊實景店家'),
-            tags: [cuisineTag],
+            tags: autoTags,
             menuItems: [],
             menuUrl: t.website || '',
             lat: els[i].lat,
@@ -1161,7 +1251,7 @@
           added++;
         }
         saveStorage();
-        showToast('✅ 已自動抓入 ' + added + ' 間【' + label + '】真實店家！');
+        showToast('✅ 已自動抓入 ' + added + ' 間【' + label + '】餐廳／飲料／甜點店！');
       }).catch(function() {
         showToast('⚠️ 地圖伺服器忙碌中，請稍後再按一次');
       }).finally(function() {
@@ -1181,7 +1271,7 @@
         fillDistrictOptions('formCity', 'formDistrict', false);
         if (curDist) document.getElementById('formDistrict').value = curDist;
       }
-      document.getElementById('formBudget').value = '2';
+      document.getElementById('formBudget').value = '1';
       document.getElementById('formHours').value = '11:00-21:00';
       document.getElementById('formPhone').value = '';
       document.getElementById('formAddress').value = '';
@@ -1287,18 +1377,25 @@
         document.getElementById('wheelModal').classList.remove('hidden');
       };
 
-      document.getElementById('wheelModeDefault').onclick = function() {
-        activeWheelFoods = DEFAULT_WHEEL_FOODS.slice();
-        this.className = 'flex-1 py-1.5 rounded-lg bg-white text-orange-600 shadow-xs';
-        document.getElementById('wheelModeCustom').className = 'flex-1 py-1.5 rounded-lg text-slate-600';
-        document.getElementById('customWheelPanel').classList.add('hidden');
-        drawWheel();
-      };
+      // 轉盤分類切換（綜合／台灣小吃／甜點冰品／飲料果汁）
+      var catBtns = document.querySelectorAll('.wheel-cat-btn');
+      for (var cIdx = 0; cIdx < catBtns.length; cIdx++) {
+        catBtns[cIdx].onclick = function() {
+          var cat = this.getAttribute('data-wheel-cat');
+          if (WHEEL_SETS[cat]) {
+            activeWheelFoods = WHEEL_SETS[cat].slice();
+            for (var k = 0; k < catBtns.length; k++) {
+              catBtns[k].className = 'wheel-cat-btn py-1.5 rounded-lg text-slate-600';
+            }
+            this.className = 'wheel-cat-btn py-1.5 rounded-lg bg-white text-orange-600 shadow-xs';
+            document.getElementById('customWheelPanel').classList.add('hidden');
+            drawWheel();
+          }
+        };
+      }
 
       document.getElementById('wheelModeCustom').onclick = function() {
-        this.className = 'flex-1 py-1.5 rounded-lg bg-white text-orange-600 shadow-xs';
-        document.getElementById('wheelModeDefault').className = 'flex-1 py-1.5 rounded-lg text-slate-600';
-        document.getElementById('customWheelPanel').classList.remove('hidden');
+        document.getElementById('customWheelPanel').classList.toggle('hidden');
       };
 
       document.getElementById('btnApplyCustomWheel').onclick = function() {
@@ -1325,7 +1422,7 @@
         document.getElementById('searchInput').value = pickedWheelFood;
         document.getElementById('wheelModal').classList.add('hidden');
         switchMainTab('explore');
-        showToast('🔍 已套用轉盤食物：' + pickedWheelFood);
+        showToast('🔍 已套用轉盤品項並比對菜單：' + pickedWheelFood);
       };
 
       document.getElementById('btnClearSearch').onclick = function() {
