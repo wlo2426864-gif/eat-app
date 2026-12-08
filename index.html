@@ -92,7 +92,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-black text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
-            步驟 2：輸入餐點（支援無標籤店家＋Google 照片／菜單快速篩選）
+            步驟 2：輸入餐點（自動排除沒賣連鎖店＋Google 照片／菜單篩選）
           </span>
           <button type="button" id="btnOpenWheel" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-sm">
             🎡 美食・小吃・飲料轉盤
@@ -101,7 +101,7 @@
 
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input type="text" id="searchInput" placeholder="🔍 搜餐點或店名：如 鍋燒意麵、鱸魚湯、烤鴨、豆花、珍珠奶茶、木瓜牛奶..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
+            <input type="text" id="searchInput" placeholder="🔍 搜餐點或店名：如 鹹酥雞、鍋燒意麵、鱸魚湯、烤鴨、豆花、珍珠奶茶..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
             <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">清除</button>
           </div>
           <select id="budgetSelect" class="bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl px-3 py-2.5 text-xs font-black">
@@ -134,12 +134,17 @@
               </a>
             </div>
           </div>
-          <p class="text-[11px] text-emerald-800 font-bold" id="matchBreakdownText"></p>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <p class="text-[11px] text-emerald-800 font-bold" id="matchBreakdownText"></p>
+            <button type="button" id="btnRestoreExcluded" class="hidden text-[11px] font-bold text-rose-700 underline">
+              ↺ 還原手動排除 (<span id="excludedCountBadge">0</span>)
+            </button>
+          </div>
 
           <!-- 候選店家快速核對清單 -->
           <div class="bg-white rounded-xl border border-emerald-200 p-2.5 space-y-2">
             <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 gap-2">
-              <span class="font-black text-slate-800" id="menuMatchedListTitle">📋 候選店家（點右側看 Google 照片／菜單篩選）</span>
+              <span class="font-black text-slate-800" id="menuMatchedListTitle">📋 候選店家（可點 Google 照片／菜單核對或直接排除）</span>
               <button type="button" id="btnQuickAddFromMenu" class="shrink-0 text-[11px] font-black text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
                 ＋ 收錄 Google 菜單新店
               </button>
@@ -160,17 +165,17 @@
             ⭐ 僅看 4 星以上愛店
           </button>
           <button type="button" id="filterStrictTaggedBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
-            🏷️ 僅看已設標籤／店名命中
+            🏷️ 僅看已確認菜單／店名
           </button>
+          <button type="button" data-kw="鹹酥雞" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900">🍗 鹹酥雞</button>
           <button type="button" data-kw="鍋燒意麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-100 text-orange-900">🍲 鍋燒意麵</button>
-          <button type="button" data-kw="烤鴨" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900">🦆 烤鴨</button>
+          <button type="button" data-kw="烤鴨" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🦆 烤鴨</button>
           <button type="button" data-kw="鱸魚湯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🐟 鱸魚湯</button>
           <button type="button" data-kw="肉燥飯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍚 肉燥飯</button>
           <button type="button" data-kw="豆花" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-pink-100 text-pink-900">🍮 豆花</button>
           <button type="button" data-kw="嫩仙草" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-pink-100 text-pink-900">🍧 嫩仙草</button>
           <button type="button" data-kw="珍珠奶茶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-100 text-sky-900">🧋 珍珠奶茶</button>
           <button type="button" data-kw="木瓜牛奶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-lime-100 text-lime-900">🥭 木瓜牛奶</button>
-          <button type="button" data-kw="鹹酥雞" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍗 鹹酥雞</button>
           <button type="button" data-kw="牛肉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥩 牛肉麵</button>
           <button type="button" data-kw="壽司" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍣 壽司</button>
           <button type="button" data-kw="火鍋" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥘 火鍋</button>
@@ -180,7 +185,7 @@
 
     <div class="flex items-center justify-between px-1 gap-2 flex-wrap">
       <p class="text-xs font-bold text-slate-600" id="resultCountText">共找到 0 間符合條件的店家</p>
-      <span class="text-xs font-bold text-blue-700">📸 未設標籤店家亦會保留，可直接點看 Google 照片／菜單</span>
+      <span class="text-xs font-bold text-emerald-700">✅ 沒賣的店家直接排除，不顯示在下方</span>
     </div>
 
     <div id="loadingIndicator" class="hidden bg-white rounded-2xl border border-blue-200 p-6 text-center space-y-2">
@@ -471,8 +476,8 @@
 
     var WHEEL_SETS = {
       snack: [
-        '鍋燒意麵', '烤鴨', '鱸魚湯', '肉燥飯', '雞肉飯', '控肉飯',
-        '鹹酥雞', '東山鴨頭', '滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
+        '鹹酥雞', '鍋燒意麵', '烤鴨', '鱸魚湯', '肉燥飯', '雞肉飯', '控肉飯',
+        '東山鴨頭', '滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
         '肉圓', '潤餅', '割包', '米糕', '碗粿', '牛肉湯',
         '鱔魚意麵', '鴨肉飯', '當歸鴨', '海產粥', '米粉湯', '土魠魚羹',
         '肉羹', '水餃', '小籠湯包', '藥燉排骨', '蔥油餅', '鼎邊趖'
@@ -492,9 +497,9 @@
     };
 
     WHEEL_SETS.all = [
-      '鍋燒意麵', '烤鴨', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯',
+      '鹹酥雞', '鍋燒意麵', '烤鴨', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯',
       '排骨便當', '水餃', '小籠包', '牛肉湯', '鴨肉飯', '海產粥',
-      '鹹酥雞', '滷味', '臭豆腐', '大腸麵線', '蚵仔煎', '肉圓',
+      '滷味', '臭豆腐', '大腸麵線', '蚵仔煎', '肉圓',
       '割包', '米糕', '壽司', '拉麵', '韓式炸雞', '火鍋',
       '鐵板燒', '早午餐', '豆花', '刨冰', '嫩仙草', '車輪餅',
       '雞蛋糕', '地瓜球', '千層蛋糕', '珍珠奶茶', '四季春青茶', '水果茶',
@@ -504,11 +509,11 @@
     var activeWheelFoods = WHEEL_SETS.all.slice();
     var WHEEL_COLORS = ['#f97316', '#fbbf24', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#14b8a6'];
 
-    // 核心詞與異體字展開（例如搜「鍋燒意麵」-> 自動包含「鍋燒麵」「鍋燒」，讓無標籤的「XX鍋燒麵店」直接命中）
+    // 核心詞與異體字展開（例如搜「鍋燒意麵」-> 自動包含「鍋燒麵」「鍋燒」，無標籤的「XX鍋燒麵店」直接命中）
     var DISH_CORE_GROUPS = [
       ['鍋燒意麵', '鍋燒烏龍', '鍋燒麵', '鍋燒'],
       ['肉燥飯', '魯肉飯', '滷肉飯', '肉燥'],
-      ['鹹酥雞', '鹽酥雞', '炸雞'],
+      ['鹹酥雞', '鹽酥雞', '炸雞', '雞排'],
       ['割包', '刈包'],
       ['刨冰', '挫冰', '雪花冰', '冰品'],
       ['珍珠奶茶', '珍奶', '波霸奶茶', '奶茶', '手搖', '茶飲'],
@@ -525,6 +530,29 @@
       ['壽司', '生魚片', '刺身', '日式']
     ];
 
+    // 已知連鎖品牌與實際供應菜單對照（不在其菜單內的搜尋一律直接排除，絕不顯示在下方！）
+    var KNOWN_CHAIN_MENUS = [
+      { keys: ['subway', '賽百味'], sells: ['潛艇堡', '三明治', '餅乾', '飲料'] },
+      { keys: ['星巴克', 'starbucks'], sells: ['咖啡', '拿鐵', '星冰樂', '蛋糕', '輕食'] },
+      { keys: ['路易莎', 'louisa'], sells: ['咖啡', '拿鐵', '三明治', '早午餐', '蛋糕'] },
+      { keys: ['cama', '85度c', '85°c', '多那之', '金礦'], sells: ['咖啡', '蛋糕', '麵包', '烘焙', '飲料'] },
+      { keys: ['麥當勞', 'mcdonald'], sells: ['漢堡', '薯條', '麥克雞塊', '炸雞', '玉米濃湯', '飲料'] },
+      { keys: ['肯德基', 'kfc'], sells: ['炸雞', '蛋撻', '蛋塔', '漢堡', '薯條', '飲料'] },
+      { keys: ['摩斯漢堡', 'mos burger'], sells: ['漢堡', '米漢堡', '薯條', '紅茶', '飲料'] },
+      { keys: ['漢堡王', 'burger king'], sells: ['漢堡', '薯條', '炸雞', '飲料'] },
+      { keys: ['必勝客', 'pizza hut', '達美樂', 'domino', '拿坡里'], sells: ['披薩', '比薩', '炸雞', '烤雞', '義大利麵'] },
+      { keys: ['丹丹漢堡'], sells: ['漢堡', '炸雞', '麵線羹', '廣東粥', '飲料'] },
+      { keys: ['八方雲集', '四海遊龍'], sells: ['鍋貼', '水餃', '酸辣湯', '玉米濃湯', '乾麵', '豆漿'] },
+      { keys: ['爭鮮', '壽司郎', '藏壽司', 'hama壽司', '點爭鮮'], sells: ['壽司', '生魚片', '刺身', '味噌湯', '拉麵'] },
+      { keys: ['丸亀製麵', '丸龜製麵'], sells: ['烏龍麵', '炸物', '天婦羅'] },
+      { keys: ['吉野家', 'すき家', 'sukiya', '松屋'], sells: ['牛丼', '丼飯', '咖哩飯', '味噌湯'] },
+      { keys: ['三商巧福'], sells: ['牛肉麵', '排骨飯', '乾麵'] },
+      { keys: ['石二鍋', '築間', '錢都', '海底撈', '鼎王', '無老鍋', '老四川', '馬辣', '肉多多', '涮乃葉', '千葉火鍋', '小蒙牛'], sells: ['火鍋', '涮涮鍋', '麻辣鍋', '小火鍋'] },
+      { keys: ['我家牛排', '貴族世家', '孫東寶', '赤鬼', '西堤', '陶板屋', '王品'], sells: ['牛排', '排餐', '鐵板麵', '玉米濃湯'] },
+      { keys: ['50嵐', '清心福全', '麻古', '迷客夏', '可不可', '得正', '大苑子', '一沐日', '龜記', '五桐號', '萬波', '茶湯會', 'coco都可', '春水堂', '鶴茶樓', '再睡5分鐘'], sells: ['珍珠奶茶', '珍奶', '奶茶', '青茶', '紅茶', '綠茶', '烏龍茶', '水果茶', '楊枝甘露', '飲料', '手搖', '果汁'] },
+      { keys: ['全聯', '家樂福', '大潤發', '愛買', '7-11', '7-eleven', '全家family', '萊爾富', 'ok超商', '美廉社'], sells: [] }
+    ];
+
     var OSM_CUISINE_MAP = {
       'noodle': '麵食', 'noodles': '麵食', 'beef_noodle': '牛肉麵', 'ramen': '拉麵',
       'sushi': '壽司', 'japanese': '日式料理', 'korean': '韓式料理',
@@ -537,9 +565,9 @@
     };
 
     var COUPLE_QUIZZES = [
-      { q: '今晚想吃「熱呼呼鍋燒意麵」還是「香脆北平烤鴨」？', a: '鍋燒意麵', kwA: '鍋燒意麵', b: '北平脆皮烤鴨', kwB: '烤鴨' },
+      { q: '今晚想吃「香酥現炸鹹酥雞」還是「香脆北平烤鴨」？', a: '現炸鹹酥雞', kwA: '鹹酥雞', b: '北平脆皮烤鴨', kwB: '烤鴨' },
       { q: '飯後散步想來點「古早味手作豆花」還是「現打木瓜牛奶」？', a: '綜合手工豆花', kwA: '豆花', b: '招牌木瓜牛奶', kwB: '木瓜牛奶' },
-      { q: '今天的約會主餐想吃「鮮甜現煮鱸魚湯」還是「炙燒握壽司」？', a: '薑絲現煮鱸魚湯', kwA: '鱸魚湯', b: '炙燒鮭魚握壽司', kwB: '壽司' },
+      { q: '今天的約會主餐想吃「熱呼呼鍋燒意麵」還是「鮮甜現煮鱸魚湯」？', a: '原味鍋燒意麵', kwA: '鍋燒意麵', b: '薑絲現煮鱸魚湯', kwB: '鱸魚湯' },
       { q: '下午茶想喝「黑糖珍珠鮮奶茶」還是「滿杯百香水果茶」？', a: '黑糖珍珠鮮奶茶', kwA: '珍珠奶茶', b: '滿杯百香水果茶', kwB: '水果茶' }
     ];
 
@@ -556,7 +584,8 @@
       { id: 's4', name: '鳳山青年路北平脆皮烤鴨三吃', city: '高雄市', district: '鳳山區', budget: '3', hours: '10:30-19:30', phone: '07-7468899', address: '高雄市鳳山區青年路二段210號', tags: ['烤鴨', '片皮鴨'], menuItems: ['招牌片皮烤鴨', '醬爆炒鴨架', '酸菜鴨架湯', '手工荷葉餅'], menuUrl: '', lat: 22.6355, lng: 120.3485, rating: 5, note: '鴨皮超酥脆，炒鴨架加辣超下飯！', favorite: true, folder: '聚餐口袋' },
       { id: 's5', name: '三民區古早味手作豆花仙草冰品', city: '高雄市', district: '三民區', budget: '1', hours: '12:00-22:30', phone: '07-3851122', address: '高雄市三民區建工路450號', tags: ['豆花', '嫩仙草', '刨冰'], menuItems: ['綜合手工豆花', '招牌嫩仙草凍', '黑糖粉圓刨冰', '紅豆湯圓'], menuUrl: '', lat: 22.6488, lng: 120.3242, rating: 4, note: '豆花豆香濃郁，黑糖水不會死甜。', favorite: false, folder: '預設最愛' },
       { id: 's6', name: '苓雅區鮮果現打木瓜牛奶果汁專賣店', city: '高雄市', district: '苓雅區', budget: '1', hours: '10:00-23:00', phone: '07-3326677', address: '高雄市苓雅區自強三路138號', tags: ['木瓜牛奶', '西瓜汁'], menuItems: ['招牌木瓜牛奶', '現打西瓜汁', '酪梨布丁牛奶', '綜合新鮮果汁'], menuUrl: '', lat: 22.6165, lng: 120.3015, rating: 5, note: '木瓜牛奶濃醇不加水，現打超新鮮！', favorite: false, folder: '預設最愛' },
-      { id: 's7', name: '左營裕誠路茶韻手搖飲料專賣店', city: '高雄市', district: '左營區', budget: '1', hours: '09:30-22:30', phone: '07-5569900', address: '高雄市左營區裕誠路320號', tags: ['珍珠奶茶', '四季春青茶'], menuItems: ['黑糖珍珠鮮奶茶', '台灣四季春青茶', '滿杯百香水果茶', '冬瓜檸檬'], menuUrl: '', lat: 22.6652, lng: 120.3045, rating: null, note: '', favorite: false, folder: '預設最愛' }
+      { id: 's7', name: '左營裕誠路茶韻手搖飲料專賣店', city: '高雄市', district: '左營區', budget: '1', hours: '09:30-22:30', phone: '07-5569900', address: '高雄市左營區裕誠路320號', tags: ['珍珠奶茶', '四季春青茶'], menuItems: ['黑糖珍珠鮮奶茶', '台灣四季春青茶', '滿杯百香水果茶', '冬瓜檸檬'], menuUrl: '', lat: 22.6652, lng: 120.3045, rating: null, note: '', favorite: false, folder: '預設最愛' },
+      { id: 's8', name: '鳥松中正路阿宏現炸鹹酥雞香雞排', city: '高雄市', district: '鳥松區', budget: '1', hours: '16:30-00:30', phone: '07-7328811', address: '高雄市鳥松區中正路180號', tags: ['鹹酥雞', '香雞排', '炸魷魚'], menuItems: ['招牌無骨鹹酥雞', '脆皮香雞排', '深海炸魷魚', '甜不辣'], menuUrl: '', lat: 22.6581, lng: 120.3622, rating: 5, note: '九層塔跟蒜頭給超大方，瀝油很乾爽！', favorite: false, folder: '預設最愛' }
     ];
 
     var stores = JSON.parse(JSON.stringify(SEEDS));
@@ -567,7 +596,7 @@
     var filterHideAvoid = false;
     var filterTopRated = false;
     var filterStrictTagged = false;
-    var excludedByKeyword = {}; // 記錄使用者透過 Google 照片/菜單確認沒賣而排除的店家：{ "鍋燒意麵": { "storeId": true } }
+    var excludedByKeyword = {};
     var userLoc = null;
     var pendingStoreId = '';
     var wheelAngle = 0;
@@ -716,7 +745,7 @@
         }
       } catch (e) {}
       try {
-        var saved = localStorage.getItem('eat_app_photo_filter_v10');
+        var saved = localStorage.getItem('eat_app_auto_exclude_v11');
         if (saved) {
           var parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
@@ -730,7 +759,7 @@
 
     function saveStorage() {
       try {
-        localStorage.setItem('eat_app_photo_filter_v10', JSON.stringify({
+        localStorage.setItem('eat_app_auto_exclude_v11', JSON.stringify({
           folders: folders,
           stores: stores,
           excludedByKeyword: excludedByKeyword
@@ -760,7 +789,6 @@
       document.getElementById('unratedBannerBtn').setAttribute('data-id', unrated[0].id);
     }
 
-    // 取得餐點核心關鍵字（例如「鍋燒意麵」-> ['鍋燒意麵', '鍋燒烏龍', '鍋燒麵', '鍋燒']）
     function getCoreDishTerms(kw) {
       var terms = [kw];
       for (var i = 0; i < DISH_CORE_GROUPS.length; i++) {
@@ -778,7 +806,6 @@
       return terms;
     }
 
-    // 判斷搜尋類型，避免把完全無關業態（如搜鍋燒意麵卻跑出飲料店）混入
     function detectSearchCategory(kw) {
       if (/珍珠奶茶|珍奶|奶茶|青茶|紅茶|綠茶|烏龍|水果茶|飲料|手搖|木瓜牛奶|西瓜汁|果汁|咖啡/.test(kw)) return 'drink';
       if (/豆花|刨冰|挫冰|雪花冰|仙草|愛玉|甜點|蛋糕|車輪餅|紅豆餅|雞蛋糕|地瓜球|泡芙|麻糬/.test(kw)) return 'dessert';
@@ -787,19 +814,75 @@
 
     function detectStoreCategory(store) {
       var text = ((store.name || '') + ' ' + (store.tags || []).join(' ') + ' ' + (store.menuItems || []).join(' ')).toLowerCase();
-      if (/50嵐|清心|麻古|可不可|迷客夏|得正|茶湯會|coco|大苑子|一沐日|龜記|手搖|茶飲|冷飲|飲料|果汁|木瓜牛奶|西瓜汁/.test(text)) return 'drink';
+      if (/50嵐|清心|麻古|可不可|迷客夏|得正|茶湯會|coco|大苑子|一沐日|龜記|手搖|茶飲|冷飲|飲料|果汁|木瓜牛奶|西瓜汁|星巴克|路易莎|咖啡|cafe|coffee/.test(text)) return 'drink';
       if (/豆花|刨冰|挫冰|雪花冰|仙草|愛玉|甜點|蛋糕|烘焙|麵包|車輪餅|紅豆餅|雞蛋糕|冰品/.test(text)) return 'dessert';
       return 'food';
     }
 
-    // 彈性比對：
-    // 1. 店名命中核心詞（就算沒設任何標籤！例如「XX鍋燒麵店」無標籤也會直接命中）
-    // 2. 已登錄菜單或標籤命中
-    // 3. 未設標籤的同業態店家（保留顯示，讓使用者點 Google 店家照片／菜單直接篩選！）
+    // 判斷是否為「明顯沒賣該餐點」的連鎖品牌或不相干業態 -> 若確認沒賣，直接排除不顯示在下面！
+    function isObviouslyNotSelling(store, kw, terms) {
+      var nameLow = (store.name || '').toLowerCase();
+
+      // 1. 檢查知名連鎖品牌菜單（例如 Subway、星巴克、麥當勞、八方雲集、爭鮮、石二鍋等）
+      for (var c = 0; c < KNOWN_CHAIN_MENUS.length; c++) {
+        var chain = KNOWN_CHAIN_MENUS[c];
+        var isThisChain = false;
+        for (var k = 0; k < chain.keys.length; k++) {
+          if (nameLow.indexOf(chain.keys[k]) > -1) {
+            isThisChain = true;
+            break;
+          }
+        }
+        if (isThisChain) {
+          // 若搜尋詞本身就是該連鎖店名字（例如直接搜「Subway」），允許顯示
+          if (nameLow.indexOf(kw) > -1) return false;
+          // 檢查該連鎖店 known menu 是否包含搜尋的餐點
+          var chainHasDish = false;
+          for (var s = 0; s < chain.sells.length; s++) {
+            var sellLow = chain.sells[s].toLowerCase();
+            for (var t = 0; t < terms.length; t++) {
+              if (sellLow.indexOf(terms[t]) > -1 || terms[t].indexOf(sellLow) > -1) {
+                chainHasDish = true;
+                break;
+              }
+            }
+            if (chainHasDish) break;
+          }
+          // 該連鎖店確認沒賣這道菜 -> 直接排除！
+          if (!chainHasDish) return true;
+        }
+      }
+
+      // 2. 依搜尋餐點排除店名已明確標示「完全不同專賣業態」的店家
+      if (/鹹酥雞|鹽酥雞|雞排/.test(kw)) {
+        if (/牛肉麵|水餃|鍋貼|小籠包|湯包|壽司|生魚片|日本料理|日式|拉麵|丼飯|烏龍麵|火鍋|涮涮鍋|麻辣鍋|臭臭鍋|薑母鴨|羊肉爐|牛排|鐵板燒|義大利麵|義式|披薩|漢堡|早午餐|早餐|美而美|弘爺|麥味登|拉亞|早安|咖啡|烘焙|麵包|蛋糕|甜點|豆花|刨冰|冰品|飲料|茶飲|手搖|果汁|素食|蔬食|越南|河粉|泰式|韓式|印度|港式|燒臘|烤鴨|鵝肉|鴨肉|虱目魚|鱸魚湯|海產粥|鍋燒/.test(nameLow)) {
+          return true;
+        }
+      } else if (/鍋燒/.test(kw)) {
+        if (/牛排|鐵板燒|壽司|生魚片|居酒屋|燒肉|烤鴨|燒臘|披薩|咖啡|烘焙|麵包|蛋糕|豆花|鹹酥雞|鹽酥雞|滷味|薑母鴨|羊肉爐|素食|越南|泰式|韓式|印度|牛肉麵|水餃|鍋貼/.test(nameLow)) {
+          return true;
+        }
+      } else if (/鱸魚湯|魚湯|海產粥/.test(kw)) {
+        if (/牛排|鐵板燒|壽司|拉麵|披薩|漢堡|早午餐|早餐|咖啡|烘焙|麵包|蛋糕|甜點|豆花|飲料|手搖|果汁|鹹酥雞|滷味|義大利麵|韓式|泰式|素食|烤鴨|牛肉麵|水餃/.test(nameLow)) {
+          return true;
+        }
+      } else if (/烤鴨/.test(kw)) {
+        if (/早餐|早午餐|咖啡|飲料|手搖|果汁|豆花|冰品|烘焙|麵包|蛋糕|鹹酥雞|滷味|牛肉麵|水餃|壽司|拉麵|火鍋|牛排|義大利麵|披薩|漢堡|素食|鍋燒/.test(nameLow)) {
+          return true;
+        }
+      } else if (/牛肉麵/.test(kw)) {
+        if (/早餐|早午餐|咖啡|飲料|手搖|果汁|豆花|冰品|烘焙|麵包|蛋糕|鹹酥雞|壽司|拉麵|火鍋|牛排|義大利麵|披薩|漢堡|素食|烤鴨/.test(nameLow)) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
     function matchStoreWithKeyword(store, kw) {
       if (!kw) return { matched: true, priority: 0, reason: '', isUntaggedCandidate: false };
 
-      // 檢查是否已被使用者透過 Google 照片/菜單確認沒賣並排除
+      // 1. 若已被使用者確認沒賣並手動排除 -> 直接排除不顯示
       if (excludedByKeyword[kw] && excludedByKeyword[kw][store.id]) {
         return { matched: false, priority: 99, reason: '', isUntaggedCandidate: false };
       }
@@ -810,7 +893,7 @@
       var tagList = store.tags || [];
       var hasAnyTagsOrMenu = (menuList.length > 0 || tagList.length > 0);
 
-      // 1. 店名直接命中核心字（無論有無設定標籤都直接命中！）
+      // 2. 店名直接命中核心字（無論有無設定標籤都直接命中！）
       for (var t1 = 0; t1 < terms.length; t1++) {
         if (nameLow.indexOf(terms[t1]) > -1) {
           return {
@@ -822,7 +905,7 @@
         }
       }
 
-      // 2. 已登錄菜單或標籤命中
+      // 3. 已登錄菜單或標籤命中
       for (var mIdx = 0; mIdx < menuList.length; mIdx++) {
         var mItem = String(menuList[mIdx]);
         var mLow = mItem.toLowerCase();
@@ -842,7 +925,12 @@
         }
       }
 
-      // 3. 若店家「尚未設立任何標籤或菜單」，只要不是明顯跨業態（例如搜鍋燒意麵排除飲料店），就保留給使用者透過 Google 照片/菜單篩選！
+      // 4. 明顯沒賣的連鎖店（如 Subway、星巴克、麥當勞等）或完全不相干業態 -> 直接排除不顯示！
+      if (isObviouslyNotSelling(store, kw, terms)) {
+        return { matched: false, priority: 99, reason: '', isUntaggedCandidate: false };
+      }
+
+      // 5. 若店家尚未設立標籤，且屬於可能販售的同業態小店 -> 保留讓使用者點看 Google 照片/菜單確認
       if (!hasAnyTagsOrMenu && !filterStrictTagged) {
         var searchCat = detectSearchCategory(kw);
         var storeCat = detectStoreCategory(store);
@@ -903,19 +991,14 @@
           '<p class="text-xs font-bold text-slate-700">已記錄品項／標籤：</p>' +
           '<div class="flex flex-wrap gap-1.5">' + badges + '</div>' +
         '</div>';
-      } else {
-        menuBoxHtml = '<div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5 text-xs text-blue-900 flex items-center justify-between gap-2 flex-wrap">' +
-          '<span>ℹ️ 此店尚未設立標籤（已保留顯示，可直接看 Google 店家照片或菜單確認）</span>' +
-        '</div>';
       }
 
-      // Google 店家照片／菜單直接篩選區塊
       var quickVerifyActionHtml = '';
       if (kw) {
         quickVerifyActionHtml = '<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/80">' +
           '<span class="text-[11px] font-bold text-slate-600">核對結果：</span>' +
-          '<button type="button" data-confirm-dish="' + esc(kw) + '" data-id="' + esc(store.id) + '" class="bg-emerald-600 text-white font-black px-2.5 py-1 rounded-lg text-[11px]">✅ 照片/菜單確認有「' + esc(kw) + '」</button>' +
-          '<button type="button" data-exclude-dish="' + esc(kw) + '" data-id="' + esc(store.id) + '" class="bg-rose-100 text-rose-700 font-bold px-2.5 py-1 rounded-lg text-[11px]">🚫 確認沒賣（排除）</button>' +
+          '<button type="button" data-confirm-dish="' + esc(kw) + '" data-id="' + esc(store.id) + '" class="bg-emerald-600 text-white font-black px-2.5 py-1 rounded-lg text-[11px]">✅ 確認有賣「' + esc(kw) + '」</button>' +
+          '<button type="button" data-exclude-dish="' + esc(kw) + '" data-id="' + esc(store.id) + '" class="bg-rose-600 text-white font-black px-2.5 py-1 rounded-lg text-[11px]">🚫 確認沒賣（直接排除）</button>' +
         '</div>';
       }
 
@@ -1100,9 +1183,19 @@
         document.getElementById('googleMenuVerifyText').textContent = 'Google 店家照片／菜單篩選：「' + areaHint + rawKw + '」';
         document.getElementById('googlePhotoVerifyLink').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(areaHint + ' ' + rawKw + ' 菜單 照片');
         document.getElementById('googleMenuVerifyLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(areaHint + ' ' + rawKw + ' 菜單 推薦');
-        document.getElementById('matchBreakdownText').textContent = '🎯 店名／菜單直接命中 ' + directMatchCnt + ' 間 ＋ 📸 未設標籤同類店家 ' + untaggedCandidateCnt + ' 間（可點看 Google 照片確認）';
+        document.getElementById('matchBreakdownText').textContent = '🎯 店名／菜單直接命中 ' + directMatchCnt + ' 間 ＋ 📸 未設標籤同類店家 ' + untaggedCandidateCnt + ' 間（已自動排除連鎖／不符業態）';
 
-        document.getElementById('menuMatchedListTitle').textContent = '📋 候選店家（共 ' + list.length + ' 間，可直接點看 Google 照片／菜單）';
+        var manualExcludedMap = excludedByKeyword[kw] || {};
+        var manualExcludedCnt = Object.keys(manualExcludedMap).length;
+        var restoreBtn = document.getElementById('btnRestoreExcluded');
+        if (manualExcludedCnt > 0) {
+          restoreBtn.classList.remove('hidden');
+          document.getElementById('excludedCountBadge').textContent = manualExcludedCnt;
+        } else {
+          restoreBtn.classList.add('hidden');
+        }
+
+        document.getElementById('menuMatchedListTitle').textContent = '📋 候選店家（共 ' + list.length + ' 間，確認沒賣可直接點 🚫 排除）';
         var rowsBox = document.getElementById('menuMatchedStoreRows');
         if (list.length === 0) {
           rowsBox.innerHTML = '<div class="py-3 text-center text-slate-600 space-y-1">' +
@@ -1126,7 +1219,7 @@
               '<div class="flex items-center gap-1 shrink-0">' +
                 '<a href="' + gPhoto + '" target="_blank" class="bg-blue-50 text-blue-700 border border-blue-200 font-bold px-2 py-1 rounded-md text-[11px]">📸 照片</a>' +
                 '<a href="' + gMenu + '" target="_blank" class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-1 rounded-md text-[11px]">📖 菜單</a>' +
-                '<button type="button" data-scroll-card="card-' + esc(st.id) + '" class="bg-slate-100 text-slate-700 font-bold px-2 py-1 rounded-md text-[11px]">⬇️</button>' +
+                '<button type="button" data-exclude-dish="' + esc(rawKw) + '" data-id="' + esc(st.id) + '" class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-1 rounded-md text-[11px]">🚫 排除</button>' +
               '</div>' +
             '</div>';
           }
@@ -1331,7 +1424,6 @@
           if (t['addr:district']) addrParts.push(t['addr:district']);
           if (t['addr:street']) addrParts.push(t['addr:street']);
 
-          // 僅保留地圖原本明確標記的 cuisine（不硬塞泛用標籤，讓未設標籤店家也能被自然搜尋與 Google 照片篩選）
           var initialTags = [];
           if (t.cuisine) {
             var cParts = String(t.cuisine).split(';');
@@ -1365,7 +1457,7 @@
           added++;
         }
         saveStorage();
-        showToast('✅ 已抓入 ' + added + ' 間【' + label + '】店家（含未設標籤店家，可直接看 Google 照片/菜單）！');
+        showToast('✅ 已抓入 ' + added + ' 間【' + label + '】店家！');
       }).catch(function() {
         showToast('⚠️ 地圖伺服器忙碌中，請稍後再按一次');
       }).finally(function() {
@@ -1535,12 +1627,22 @@
         document.getElementById('searchInput').value = pickedWheelFood;
         document.getElementById('wheelModal').classList.add('hidden');
         switchMainTab('explore');
-        showToast('🔍 已套用轉盤品項，可查看店家並點選 Google 照片/菜單確認');
+        showToast('🔍 已套用轉盤品項，並自動排除沒賣的店家：' + pickedWheelFood);
       };
 
       document.getElementById('btnClearSearch').onclick = function() {
         document.getElementById('searchInput').value = '';
         renderExplore();
+      };
+
+      document.getElementById('btnRestoreExcluded').onclick = function() {
+        var kw = document.getElementById('searchInput').value.trim().toLowerCase();
+        if (kw && excludedByKeyword[kw]) {
+          delete excludedByKeyword[kw];
+          saveStorage();
+          renderExplore();
+          showToast('↺ 已還原「' + kw + '」的手動排除店家');
+        }
       };
 
       document.getElementById('btnQuickAddFromMenu').onclick = function() {
@@ -1792,13 +1894,7 @@
         var closeTarget = e.target.getAttribute('data-close');
         if (closeTarget) document.getElementById(closeTarget).classList.add('hidden');
 
-        var scrollCardId = e.target.getAttribute('data-scroll-card');
-        if (scrollCardId) {
-          var targetEl = document.getElementById(scrollCardId);
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // 透過 Google 照片/菜單確認有賣 -> 直接寫入店家菜單
+        // 確認有賣 -> 寫入店家菜單
         var confirmDish = e.target.getAttribute('data-confirm-dish');
         if (confirmDish) {
           var cId = e.target.getAttribute('data-id');
@@ -1819,7 +1915,7 @@
           showToast('✅ 已確認有賣「' + confirmDish + '」並寫入店家菜單！');
         }
 
-        // 透過 Google 照片/菜單確認沒賣 -> 從本次搜尋排除
+        // 確認沒賣 -> 直接排除，不顯示在下面
         var excludeDish = e.target.getAttribute('data-exclude-dish');
         if (excludeDish) {
           var eId = e.target.getAttribute('data-id');
@@ -1828,7 +1924,7 @@
           excludedByKeyword[eKwLow][eId] = true;
           saveStorage();
           renderExplore();
-          showToast('🚫 已從「' + excludeDish + '」搜尋結果中排除此店');
+          showToast('🚫 已直接排除此店，不再顯示於「' + excludeDish + '」下方');
         }
 
         var pickF = e.target.getAttribute('data-pick-folder');
