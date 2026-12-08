@@ -11,6 +11,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 pb-24">
 
+  <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-40 bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -26,18 +27,23 @@
       </div>
     </div>
 
+    <!-- 主分頁切換 -->
     <div class="bg-white border-b border-slate-200 text-slate-700">
-      <div class="max-w-3xl mx-auto px-4 flex">
+      <div class="max-w-3xl mx-auto px-2 flex">
         <button type="button" id="tabExplore" class="flex-1 py-2.5 text-xs font-black border-b-2 border-orange-500 text-orange-600">
-          🧭 探索全部＆周邊真實店家
+          🧭 探索店家
         </button>
         <button type="button" id="tabFavorites" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500">
-          📂 我的最愛資料夾 (<span id="favTotalBadge">0</span>)
+          📂 最愛資料夾 (<span id="favTotalBadge">0</span>)
+        </button>
+        <button type="button" id="tabCouple" class="flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500">
+          💑 情侶吃飯遊戲
         </button>
       </div>
     </div>
   </header>
 
+  <!-- 尚未評分提醒橫幅 -->
   <div id="unratedBanner" class="hidden bg-amber-50 border-b border-amber-200">
     <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
       <p class="text-amber-900 font-medium" id="unratedBannerText"></p>
@@ -45,12 +51,14 @@
     </div>
   </div>
 
+  <!-- 分頁 1：探索全部＆周邊真實店家 -->
   <main id="viewExplore" class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+      <!-- 步驟 1 -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <span class="text-xs font-black text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
-            步驟 1：選擇地區 或 手機定位（自動抓周邊真實店家）
+            步驟 1：全台灣 22 縣市／368 區 或 手機定位
           </span>
           <span id="gpsStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
             ● 尚未開啟定位
@@ -59,10 +67,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <select id="citySelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-700">
-            <option value="">全部縣市</option>
+            <option value="">全部縣市（全台灣）</option>
           </select>
           <select id="districtSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-700">
-            <option value="">全部行政區</option>
+            <option value="">全部鄉鎮市區</option>
           </select>
           <button type="button" id="gpsBtn" class="w-full bg-blue-600 text-white font-bold text-sm px-3 py-2.5 rounded-xl shadow-sm">
             📍 開啟手機定位找附近美食
@@ -80,78 +88,101 @@
 
       <hr class="border-slate-100" />
 
+      <!-- 步驟 2 -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-black text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
-            步驟 2：輸入想吃的食物（嚴格確認菜單有此餐點才列入）
+            步驟 2：輸入指定餐點（嚴格確認菜單有該餐點才顯示）
           </span>
           <button type="button" id="btnOpenWheel" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-sm">
-            🎡 不知道吃什麼？美食轉盤 (48種)
+            🎡 美食・小吃・飲料轉盤
           </button>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input type="text" id="searchInput" placeholder="🔍 輸入餐點或店名，如：鱸魚湯、鍋燒、牛肉麵..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
-            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">清除</button>
+            <input type="text" id="searchInput" placeholder="🔍 搜指定餐點：如 鱸魚湯、烤鴨、鍋燒意麵、豆花、珍珠奶茶、木瓜牛奶..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
+            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">清除</button>
           </div>
-          <div class="flex gap-2">
-            <button type="button" id="btnAutoFetchArea" class="flex-1 bg-indigo-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
-              🌐 自動抓此區真實店家
-            </button>
-            <button type="button" id="btnOpenAddModal" class="flex-1 bg-orange-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
-              ＋ 新增店家
-            </button>
-          </div>
+          <select id="budgetSelect" class="bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl px-3 py-2.5 text-xs font-black">
+            <option value="">💰 全部預算</option>
+            <option value="1">💰 $ 150元以內（小吃／飲料／甜點）</option>
+            <option value="2">💰 $$ 150–400元（日常餐館）</option>
+            <option value="3">💰 $$$ 400元以上（聚餐／烤鴨全隻）</option>
+          </select>
         </div>
 
-        <!-- Google 菜單直接查驗橫幅（輸入食物時自動出現） -->
-        <div id="googleMenuVerifyBar" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2 text-xs">
+        <div class="flex gap-2">
+          <button type="button" id="btnAutoFetchArea" class="flex-1 bg-indigo-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
+            🌐 自動抓此區餐廳／飲料／甜點店
+          </button>
+          <button type="button" id="btnOpenAddModal" class="flex-1 bg-orange-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
+            ＋ 新增確認菜單店家
+          </button>
+        </div>
+
+        <!-- Google 菜單直接查驗 ＋ 確認菜單有此餐點的店家清單 -->
+        <div id="googleMenuVerifyBar" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-emerald-900 font-bold" id="googleMenuVerifyText"></span>
-            <a id="googleMenuVerifyLink" href="#" target="_blank" class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-lg">
+            <span class="text-emerald-950 font-black" id="googleMenuVerifyText"></span>
+            <a id="googleMenuVerifyLink" href="#" target="_blank" class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-lg shadow-xs">
               📖 查 Google 菜單
             </a>
           </div>
-          <p class="text-[11px] text-emerald-700" id="matchBreakdownText"></p>
+          <p class="text-[11px] text-emerald-800 font-bold" id="matchBreakdownText"></p>
+
+          <!-- 嚴格確認菜單供應的店家條列區 -->
+          <div class="bg-white rounded-xl border border-emerald-200 p-2.5 space-y-2">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 gap-2">
+              <span class="font-black text-slate-800" id="menuMatchedListTitle">📋 已確認菜單有此餐點的店家</span>
+              <button type="button" id="btnQuickAddFromMenu" class="shrink-0 text-[11px] font-black text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">
+                ＋ 收錄 Google 菜單新店
+              </button>
+            </div>
+            <div id="menuMatchedStoreRows" class="max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+          </div>
         </div>
 
+        <!-- 快速篩選與指定餐點快捷標籤列 -->
         <div class="flex items-center gap-2 overflow-x-auto pt-1" id="quickChipsBar">
           <button type="button" id="filterOpenBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
-            ● 僅顯示當下營業中
+            ● 僅顯示營業中
           </button>
-          <button type="button" data-kw="鱸魚湯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🐟 鱸魚湯</button>
-          <button type="button" data-kw="鍋燒" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍲 鍋燒</button>
-          <button type="button" data-kw="壽司" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍣 壽司</button>
-          <button type="button" data-kw="拉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍜 拉麵</button>
+          <button type="button" id="filterHideAvoidBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
+            🚫 隱藏 0–2 星避雷店
+          </button>
+          <button type="button" id="filterTopRatedBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700">
+            ⭐ 僅看 4 星以上愛店
+          </button>
+          <button type="button" data-kw="烤鴨" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900">🦆 烤鴨</button>
+          <button type="button" data-kw="鱸魚湯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-orange-100 text-orange-900">🐟 鱸魚湯</button>
+          <button type="button" data-kw="鍋燒意麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍲 鍋燒意麵</button>
+          <button type="button" data-kw="肉燥飯" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍚 肉燥飯</button>
+          <button type="button" data-kw="豆花" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-pink-100 text-pink-900">🍮 豆花</button>
+          <button type="button" data-kw="嫩仙草" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-pink-100 text-pink-900">🍧 嫩仙草</button>
+          <button type="button" data-kw="珍珠奶茶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-100 text-sky-900">🧋 珍珠奶茶</button>
+          <button type="button" data-kw="木瓜牛奶" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-lime-100 text-lime-900">🥭 木瓜牛奶</button>
+          <button type="button" data-kw="鹹酥雞" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍗 鹹酥雞</button>
           <button type="button" data-kw="牛肉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥩 牛肉麵</button>
+          <button type="button" data-kw="壽司" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍣 壽司</button>
           <button type="button" data-kw="火鍋" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥘 火鍋</button>
-          <button type="button" data-kw="宵夜" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🌙 宵夜</button>
         </div>
       </div>
     </section>
 
-    <div class="flex items-center justify-between px-1">
+    <div class="flex items-center justify-between px-1 gap-2 flex-wrap">
       <p class="text-xs font-bold text-slate-600" id="resultCountText">共找到 0 間符合條件的店家</p>
-      <span class="text-xs font-bold text-emerald-700">✅ 嚴格菜單確認機制</span>
+      <span class="text-xs font-bold text-emerald-700">✅ 嚴格菜單驗證・絕不顯示無關店家</span>
     </div>
 
     <div id="loadingIndicator" class="hidden bg-white rounded-2xl border border-blue-200 p-6 text-center space-y-2">
-      <p class="text-xs font-bold text-blue-700" id="loadingStatusText">正在自動抓取周邊真實餐廳與小吃店...</p>
+      <p class="text-xs font-bold text-blue-700" id="loadingStatusText">正在自動抓取周邊真實餐廳、小吃、飲料與甜點店...</p>
     </div>
 
     <div id="exploreStoreList" class="space-y-4"></div>
-
-    <!-- 尚未建檔完整菜單的周邊店家（供查驗並一鍵登記餐點） -->
-    <section id="unverifiedAreaBox" class="hidden bg-slate-100 rounded-2xl border border-slate-200 p-4 space-y-3">
-      <div class="space-y-1">
-        <h3 class="text-xs font-black text-slate-700" id="unverifiedAreaTitle">📋 附近尚未建檔完整菜單的店家（未確認前不混入上方結果）</h3>
-        <p class="text-[11px] text-slate-500">地圖圖資抓回的店家預設無完整菜單，可點「查 Google 菜單」確認後，一鍵將該餐點登記進菜單！</p>
-      </div>
-      <div id="unverifiedStoreList" class="space-y-2"></div>
-    </section>
   </main>
 
+  <!-- 分頁 2：我的最愛資料夾 -->
   <main id="viewFavorites" class="hidden max-w-3xl mx-auto px-3 pt-4 space-y-4">
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
       <div class="flex items-center justify-between gap-2">
@@ -163,37 +194,130 @@
           ＋ 新增資料夾
         </button>
       </div>
+
+      <button type="button" id="btnPickRandomFav" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black py-3 rounded-xl shadow-sm">
+        🎲 幫我從目前資料夾隨機抽一間！
+      </button>
+
+      <div id="randomFavResultCard" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-3.5 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-orange-700">🎉 今晚就決定吃這間：</span>
+          <button type="button" id="btnCloseRandomFav" class="text-slate-400 font-bold">✕</button>
+        </div>
+        <p id="randomFavName" class="text-base font-black text-slate-900"></p>
+        <p id="randomFavMeta" class="text-slate-600"></p>
+        <div class="pt-1 flex gap-2">
+          <a id="randomFavNavLink" href="#" target="_blank" class="flex-1 text-center bg-blue-600 text-white font-bold py-2 rounded-xl">🧭 立即路線導航</a>
+          <button type="button" id="btnRePickRandomFav" class="flex-1 bg-white border border-orange-300 text-orange-700 font-bold py-2 rounded-xl">🔄 重抽一間</button>
+        </div>
+      </div>
+
       <div id="folderTabsContainer" class="flex items-center gap-2 overflow-x-auto pt-1"></div>
     </section>
     <div id="favoriteStoreList" class="space-y-4"></div>
   </main>
 
+  <!-- 分頁 3：情侶互動吃飯小遊戲 -->
+  <main id="viewCouple" class="hidden max-w-3xl mx-auto px-3 pt-4 space-y-4">
+    <section class="bg-white rounded-2xl shadow-sm border border-pink-200 p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black bg-pink-100 text-pink-700 px-2 py-0.5 rounded-md">💑 情侶破冰神器</span>
+          <h2 class="text-base font-black text-slate-900 mt-1">輪流刪去法 PK（治好「隨便、都可以」）</h2>
+        </div>
+        <button type="button" id="btnResetBattle" class="bg-pink-500 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+          🔄 重新抽 5 間對決
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">系統從附近店家／最愛名單抽出 5 間候選，<strong>一人一輪點掉不想吃的店</strong>，最後留下來的那間就是今晚約會餐廳！</p>
+
+      <div id="battleTurnBanner" class="bg-pink-50 border border-pink-200 rounded-xl p-2.5 text-center text-xs font-black text-pink-800">
+        輪到：❤️ 寶貝 1 號 先淘汰一間不想吃的！
+      </div>
+
+      <div id="battleCandidateList" class="space-y-2"></div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-purple-200 p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-black bg-purple-100 text-purple-700 px-2 py-0.5 rounded-md">💘 默契測試</span>
+          <h2 class="text-base font-black text-slate-900 mt-1">情侶吃貨默契二選一</h2>
+        </div>
+        <button type="button" id="btnNextQuiz" class="bg-purple-600 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+          🎲 換下一題
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">先由一個人偷選心裡想吃的選項，再換另一半猜猜看！猜中直接幫你們搜尋有該餐點的店家。</p>
+
+      <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 space-y-3">
+        <p id="coupleQuizQuestion" class="text-sm font-black text-purple-950"></p>
+        <p id="coupleQuizStepHint" class="text-xs font-bold text-purple-700">步驟 1：請【出題方】秘密點選你今晚真正的偏好：</p>
+        <div class="grid grid-cols-2 gap-2" id="coupleQuizOptions"></div>
+        <div id="coupleQuizOutcome" class="hidden bg-white rounded-xl p-3 border border-purple-200 text-xs space-y-2">
+          <p id="coupleQuizOutcomeText" class="font-black text-slate-800"></p>
+          <button type="button" id="btnSearchQuizFood" class="w-full bg-orange-500 text-white font-black py-2 rounded-lg">
+            🔍 立刻篩選確認有這道菜的店家！
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
 
-  <!-- 美食轉盤彈窗 -->
+  <!-- 美食轉盤彈窗（支援全分類切換：正餐＋小吃＋甜點＋飲料果汁＋自訂） -->
   <div id="wheelModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 text-center">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-3.5 text-center">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-black text-slate-800">🎡 不知道吃什麼？48 種美食大轉盤</h3>
+        <h3 class="text-base font-black text-slate-800">🎡 美食・小吃・甜點・飲料大轉盤</h3>
         <button type="button" data-close="wheelModal" class="text-slate-400 font-bold px-2">✕</button>
       </div>
 
-      <div class="relative mx-auto w-64 h-64 flex items-center justify-center">
+      <!-- 轉盤主題分類切換 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-xl text-[11px] font-bold">
+        <button type="button" data-wheel-cat="all" class="wheel-cat-btn py-1.5 rounded-lg bg-white text-orange-600 shadow-xs">
+          🍱 全部綜合
+        </button>
+        <button type="button" data-wheel-cat="snack" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🍢 台灣小吃
+        </button>
+        <button type="button" data-wheel-cat="dessert" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🍧 甜點冰品
+        </button>
+        <button type="button" data-wheel-cat="drink" class="wheel-cat-btn py-1.5 rounded-lg text-slate-600">
+          🧋 飲料果汁
+        </button>
+      </div>
+
+      <button type="button" id="wheelModeCustom" class="w-full py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+        📝 切換自訂轉盤候選名單
+      </button>
+
+      <div id="customWheelPanel" class="hidden text-left space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
+        <label class="font-bold text-slate-700 block">輸入今晚猶豫的店家、小吃、甜點或飲料（逗號或換行分隔）：</label>
+        <textarea id="customWheelInput" rows="3" placeholder="例如：烤鴨, 鱸魚湯, 豆花, 珍珠奶茶, 木瓜牛奶" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-xs"></textarea>
+        <button type="button" id="btnApplyCustomWheel" class="w-full bg-slate-800 text-white font-bold py-2 rounded-xl">
+          更新轉盤選項
+        </button>
+      </div>
+
+      <div class="relative mx-auto w-60 h-60 flex items-center justify-center">
         <div class="absolute -top-2 z-20 text-2xl">🔻</div>
-        <canvas id="wheelCanvas" width="256" height="256" class="rounded-full shadow-lg border-4 border-orange-400"></canvas>
+        <canvas id="wheelCanvas" width="240" height="240" class="rounded-full shadow-lg border-4 border-orange-400"></canvas>
       </div>
 
       <div id="wheelResultBox" class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1">
-        <p class="text-xs text-amber-700 font-bold">今天命定餐點：</p>
+        <p class="text-xs text-amber-700 font-bold">今天命定品項：</p>
         <p id="wheelResultText" class="text-xl font-black text-orange-600">按下下方按鈕開始旋轉！</p>
       </div>
 
       <div class="flex gap-2">
         <button type="button" id="btnSpinWheel" class="flex-1 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black py-3 rounded-xl shadow-md text-sm">
-          🎲 開始旋轉抽美食
+          🎲 開始旋轉
         </button>
         <button type="button" id="btnApplyWheelFood" class="hidden flex-1 bg-emerald-600 text-white font-black py-3 rounded-xl shadow-md text-sm">
-          🔍 立刻搜尋此食物
+          🔍 篩選確認供應店家
         </button>
       </div>
     </div>
@@ -214,11 +338,11 @@
     </div>
   </div>
 
-  <!-- 新增與編輯店家星等／菜單彈窗 -->
+  <!-- 新增與編輯店家星等／菜單／預算彈窗 -->
   <div id="storeFormModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 id="storeFormTitle" class="text-base font-black text-slate-800">+ 新增／編輯店家與星等菜單</h2>
+        <h2 id="storeFormTitle" class="text-base font-black text-slate-800">+ 新增／編輯店家與已確認菜單</h2>
         <button type="button" data-close="storeFormModal" class="text-slate-400 font-bold px-2">✕</button>
       </div>
       <input type="hidden" id="editStoreId" />
@@ -232,14 +356,18 @@
           <select id="formCity" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"></select>
         </div>
         <div>
-          <label class="font-bold block mb-1">行政區</label>
+          <label class="font-bold block mb-1">鄉鎮市區</label>
           <select id="formDistrict" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold"></select>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="font-bold block mb-1">營業時間</label>
-          <input type="text" id="formHours" placeholder="11:00-21:00 或 24小時" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          <label class="font-bold block mb-1">平均預算等級</label>
+          <select id="formBudget" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+            <option value="1">$ 150元以內（小吃／飲料／甜點）</option>
+            <option value="2">$$ 150–400元（日常餐館）</option>
+            <option value="3">$$$ 400元以上（聚餐／烤鴨）</option>
+          </select>
         </div>
         <div>
           <label class="font-bold block mb-1">聯絡電話</label>
@@ -247,12 +375,17 @@
         </div>
       </div>
       <div>
+        <label class="font-bold block mb-1">營業時間</label>
+        <input type="text" id="formHours" placeholder="11:00-21:00 或 24小時" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+      <div>
         <label class="font-bold block mb-1">店家地址</label>
         <input type="text" id="formAddress" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="font-bold block mb-1">確認供應的菜單餐點（逗號分隔，必須包含餐點名稱才會出現在搜尋結果）</label>
-        <input type="text" id="formTags" placeholder="薑絲鱸魚湯, 肉燥飯, 海產粥, 鍋燒麵" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <label class="font-bold text-emerald-800 block mb-1">✅ 已確認店內菜單供應的餐點（逗號分隔，僅填寫確定有賣的菜色）*</label>
+        <input type="text" id="formTags" placeholder="例如：薑絲鱸魚湯, 味噌鱸魚湯, 招牌海產粥, 肉燥飯" class="w-full bg-emerald-50/50 border border-emerald-300 rounded-xl px-3 py-2 text-sm font-bold" />
+        <p class="text-[11px] text-slate-500 mt-1">搜尋餐點時，系統只會顯示菜單中確實登錄有該餐點的店家。</p>
       </div>
       <div>
         <label class="font-bold block mb-1">Google 菜單 / 外送菜單網址（選填）</label>
@@ -280,19 +413,36 @@
       </div>
       <div class="flex gap-2 pt-2">
         <button type="button" data-close="storeFormModal" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl">取消</button>
-        <button type="button" id="btnSaveForm" class="flex-1 bg-orange-500 text-white font-black py-3 rounded-xl">儲存設定</button>
+        <button type="button" id="btnSaveForm" class="flex-1 bg-orange-500 text-white font-black py-3 rounded-xl">儲存已確認菜單</button>
       </div>
     </div>
   </div>
 
   <script>
+    // 全台灣 22 縣市及完整 368 鄉鎮市區行政區資料
     var REGIONS = {
-      '高雄市': ['鳥松區', '鳳山區', '三民區', '左營區', '鼓山區', '苓雅區', '新興區', '前金區', '鹽埕區', '前鎮區', '楠梓區', '小港區', '仁武區', '岡山區', '大寮區', '林園區'],
+      '基隆市': ['仁愛區', '信義區', '中正區', '中山區', '安樂區', '暖暖區', '七堵區'],
       '台北市': ['中正區', '大同區', '中山區', '松山區', '大安區', '萬華區', '信義區', '士林區', '北投區', '內湖區', '南港區', '文山區'],
-      '新北市': ['板橋區', '三重區', '中和區', '永和區', '新莊區', '新店區', '土城區', '蘆洲區', '樹林區', '汐止區', '淡水區', '林口區'],
-      '桃園市': ['桃園區', '中壢區', '平鎮區', '八德區', '楊梅區', '蘆竹區', '龜山區', '龍潭區'],
-      '台中市': ['中區', '東區', '南區', '西區', '北區', '北屯區', '西屯區', '南屯區', '豐原區', '大里區', '太平區'],
-      '台南市': ['中西區', '東區', '南區', '北區', '安平區', '安南區', '永康區', '歸仁區', '新營區']
+      '新北市': ['板橋區', '三重區', '中和區', '永和區', '新莊區', '新店區', '土城區', '蘆洲區', '樹林區', '汐止區', '鶯歌區', '三峽區', '淡水區', '瑞芳區', '五股區', '泰山區', '林口區', '深坑區', '石碇區', '坪林區', '三芝區', '石門區', '八里區', '平溪區', '雙溪區', '貢寮區', '金山區', '萬里區', '烏來區'],
+      '桃園市': ['桃園區', '中壢區', '平鎮區', '八德區', '楊梅區', '蘆竹區', '大溪區', '龍潭區', '龜山區', '大園區', '觀音區', '新屋區', '復興區'],
+      '新竹市': ['東區', '北區', '香山區'],
+      '新竹縣': ['竹北市', '竹東鎮', '新埔鎮', '關西鎮', '湖口鄉', '新豐鄉', '芎林鄉', '橫山鄉', '北埔鄉', '寶山鄉', '峨眉鄉', '尖石鄉', '五峰鄉'],
+      '苗栗縣': ['苗栗市', '頭份市', '竹南鎮', '後龍鎮', '通霄鎮', '苑裡鎮', '卓蘭鎮', '造橋鄉', '西湖鄉', '頭屋鄉', '公館鄉', '銅鑼鄉', '三義鄉', '大湖鄉', '獅潭鄉', '三灣鄉', '南庄鄉', '泰安鄉'],
+      '台中市': ['中區', '東區', '南區', '西區', '北區', '北屯區', '西屯區', '南屯區', '太平區', '大里區', '霧峰區', '烏日區', '豐原區', '后里區', '石岡區', '東勢區', '和平區', '新社區', '潭子區', '大雅區', '神岡區', '大肚區', '沙鹿區', '龍井區', '梧棲區', '清水區', '大甲區', '外埔區', '大安區'],
+      '彰化縣': ['彰化市', '員林市', '和美鎮', '鹿港鎮', '溪湖鎮', '二林鎮', '田中鎮', '北斗鎮', '花壇鄉', '芬園鄉', '大村鄉', '永靖鄉', '伸港鄉', '線西鄉', '福興鄉', '秀水鄉', '埔心鄉', '埔鹽鄉', '大城鄉', '芳苑鄉', '竹塘鄉', '社頭鄉', '二水鄉', '田尾鄉', '埤頭鄉', '溪州鄉'],
+      '南投縣': ['南投市', '埔里鎮', '草屯鎮', '竹山鎮', '集集鎮', '名間鄉', '鹿谷鄉', '中寮鄉', '魚池鄉', '國姓鄉', '水里鄉', '信義鄉', '仁愛鄉'],
+      '雲林縣': ['斗六市', '斗南鎮', '虎尾鎮', '西螺鎮', '土庫鎮', '北港鎮', '古坑鄉', '大埤鄉', '莿桐鄉', '林內鄉', '二崙鄉', '崙背鄉', '麥寮鄉', '東勢鄉', '褒忠鄉', '臺西鄉', '元長鄉', '四湖鄉', '口湖鄉', '水林鄉'],
+      '嘉義市': ['東區', '西區'],
+      '嘉義縣': ['太保市', '朴子市', '布袋鎮', '大林鎮', '民雄鄉', '溪口鄉', '新港鄉', '六腳鄉', '東石鄉', '義竹鄉', '鹿草鄉', '水上鄉', '中埔鄉', '竹崎鄉', '梅山鄉', '番路鄉', '大埔鄉', '阿里山鄉'],
+      '台南市': ['中西區', '東區', '南區', '北區', '安平區', '安南區', '永康區', '歸仁區', '新化區', '左鎮區', '玉井區', '楠西區', '南化區', '仁德區', '關廟區', '龍崎區', '官田區', '麻豆區', '佳里區', '西港區', '七股區', '將軍區', '學甲區', '北門區', '新營區', '後壁區', '白河區', '東山區', '六甲區', '下營區', '柳營區', '鹽水區', '善化區', '大內區', '山上區', '新市區', '安定區'],
+      '高雄市': ['鹽埕區', '鼓山區', '左營區', '楠梓區', '三民區', '新興區', '前金區', '苓雅區', '前鎮區', '旗津區', '小港區', '鳳山區', '林園區', '大寮區', '大樹區', '大社區', '仁武區', '鳥松區', '岡山區', '橋頭區', '燕巢區', '田寮區', '阿蓮區', '路竹區', '湖內區', '茄萣區', '永安區', '彌陀區', '梓官區', '旗山區', '美濃區', '六龜區', '甲仙區', '杉林區', '內門區', '茂林區', '桃源區', '那瑪夏區'],
+      '屏東縣': ['屏東市', '潮州鎮', '東港鎮', '恆春鎮', '萬丹鄉', '長治鄉', '麟洛鄉', '九如鄉', '里港鄉', '鹽埔鄉', '高樹鄉', '萬巒鄉', '內埔鄉', '竹田鄉', '新埤鄉', '枋寮鄉', '新園鄉', '崁頂鄉', '林邊鄉', '南州鄉', '佳冬鄉', '琉球鄉', '車城鄉', '滿州鄉', '枋山鄉', '三地門鄉', '霧臺鄉', '瑪家鄉', '泰武鄉', '來義鄉', '春日鄉', '獅子鄉', '牡丹鄉'],
+      '宜蘭縣': ['宜蘭市', '羅東鎮', '蘇澳鎮', '頭城鎮', '礁溪鄉', '壯圍鄉', '員山鄉', '冬山鄉', '五結鄉', '三星鄉', '大同鄉', '南澳鄉'],
+      '花蓮縣': ['花蓮市', '鳳林鎮', '玉里鎮', '新城鄉', '吉安鄉', '壽豐鄉', '光復鄉', '豐濱鄉', '瑞穗鄉', '富里鄉', '秀林鄉', '萬榮鄉', '卓溪鄉'],
+      '台東縣': ['臺東市', '成功鎮', '關山鎮', '卑南鄉', '鹿野鄉', '池上鄉', '東河鄉', '長濱鄉', '太麻里鄉', '大武鄉', '綠島鄉', '海端鄉', '延平鄉', '金峰鄉', '達仁鄉', '蘭嶼鄉'],
+      '澎湖縣': ['馬公市', '湖西鄉', '白沙鄉', '西嶼鄉', '望安鄉', '七美鄉'],
+      '金門縣': ['金城鎮', '金湖鎮', '金沙鎮', '金寧鄉', '烈嶼鄉', '烏坵鄉'],
+      '連江縣': ['南竿鄉', '北竿鄉', '莒光鄉', '東引鄉']
     };
 
     var COORDS = {
@@ -313,28 +463,103 @@
       '台南市中西區': [22.9922, 120.1972]
     };
 
-    var WHEEL_FOODS = [
-      '鍋燒意麵', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯', '控肉飯',
-      '排骨便當', '雞腿便當', '水餃鍋貼', '小籠包', '陽春麵', '麻醬麵',
-      '台南牛肉湯', '鱔魚意麵', '鴨肉飯', '當歸鴨', '海產粥', '鹹酥雞',
-      '東山鴨頭', '碳烤串燒', '加熱滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
-      '彰化肉圓', '手工潤餅', '壽司刺身', '日式拉麵', '日式咖哩飯', '炸豬排定食',
-      '牛丼親子丼', '讚岐烏龍麵', '章魚燒', '韓式炸雞', '石鍋拌飯', '韓式部隊鍋',
-      '泰式打拋豬', '海南雞飯', '越南牛肉河粉', '個人小火鍋', '麻辣燙', '薑母鴨',
-      '藥燉羊肉爐', '平價鐵板燒', '台式牛排', '義大利麵', '早午餐拼盤', '手工蛋餅'
+    // 轉盤題庫
+    var WHEEL_SETS = {
+      snack: [
+        '烤鴨', '鍋燒意麵', '鱸魚湯', '肉燥飯', '雞肉飯', '控肉飯',
+        '鹹酥雞', '東山鴨頭', '滷味', '臭豆腐', '大腸麵線', '蚵仔煎',
+        '肉圓', '潤餅', '割包', '米糕', '碗粿', '牛肉湯',
+        '鱔魚意麵', '鴨肉飯', '當歸鴨', '海產粥', '米粉湯', '土魠魚羹',
+        '肉羹', '水餃', '小籠湯包', '藥燉排骨', '蔥油餅', '鼎邊趖'
+      ],
+      dessert: [
+        '豆花', '刨冰', '雪花冰', '嫩仙草', '愛玉冰', '紅豆湯',
+        '燒仙草', '麻糬', '車輪餅', '雞蛋糕', '地瓜球', '菠蘿油',
+        '蛋撻', '泡芙', '提拉米蘇', '千層蛋糕', '鬆餅', '鯛魚燒',
+        '布丁', '芝麻糊', '杏仁茶', '銀耳湯', '芋圓', '糖葫蘆'
+      ],
+      drink: [
+        '珍珠奶茶', '四季春青茶', '烏龍鮮奶茶', '黑糖波霸鮮奶', '水果茶', '楊枝甘露',
+        '多多綠茶', '冬瓜檸檬', '紅茶', '仙草甘茶', '青草茶', '木瓜牛奶',
+        '西瓜汁', '柳橙汁', '綜合果汁', '酪梨牛奶', '甘蔗青茶', '翡翠檸檬',
+        '綠豆沙牛奶', '芋頭鮮奶', '百香雙響炮', '桂花烏龍', '紫米鮮奶', '奇異果汁'
+      ]
+    };
+
+    WHEEL_SETS.all = [
+      '烤鴨', '鍋燒意麵', '鱸魚湯', '牛肉麵', '肉燥飯', '雞肉飯',
+      '排骨便當', '水餃', '小籠包', '牛肉湯', '鴨肉飯', '海產粥',
+      '鹹酥雞', '滷味', '臭豆腐', '大腸麵線', '蚵仔煎', '肉圓',
+      '割包', '米糕', '壽司', '拉麵', '韓式炸雞', '火鍋',
+      '鐵板燒', '早午餐', '豆花', '刨冰', '嫩仙草', '車輪餅',
+      '雞蛋糕', '地瓜球', '千層蛋糕', '珍珠奶茶', '四季春青茶', '水果茶',
+      '黑糖波霸鮮奶', '楊枝甘露', '木瓜牛奶', '西瓜汁', '綜合果汁', '綠豆沙牛奶'
     ];
 
+    var activeWheelFoods = WHEEL_SETS.all.slice();
     var WHEEL_COLORS = ['#f97316', '#fbbf24', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#14b8a6'];
 
-    // 常見字體寫法正規化（例如：魯肉飯=滷肉飯、鹽酥雞=鹹酥雞、爌肉=控肉）
-    function normalizeFoodText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/滷/g, '魯')
-        .replace(/鹹/g, '鹽')
-        .replace(/爌/g, '控')
-        .replace(/臺/g, '台');
-    }
+    // 僅保留台灣「同一道料理」的異體字與簡稱對照，絕不做寬鬆跨品類聯想（避免濫竽充數）
+    var EXACT_DISH_VARIANTS = [
+      ['肉燥飯', '魯肉飯', '滷肉飯'],
+      ['鹹酥雞', '鹽酥雞'],
+      ['割包', '刈包'],
+      ['刨冰', '挫冰'],
+      ['珍珠奶茶', '珍奶', '波霸奶茶'],
+      ['蛋撻', '蛋塔'],
+      ['車輪餅', '紅豆餅'],
+      ['嫩仙草', '仙草凍', '燒仙草'],
+      ['鍋燒意麵', '鍋燒麵']
+    ];
+
+    // OpenStreetMap 明確 cuisine 標籤精準翻譯對照表（只翻譯有明確標註的料理，不亂猜）
+    var OSM_CUISINE_MAP = {
+      'noodle': '麵食',
+      'noodles': '麵食',
+      'beef_noodle': '牛肉麵',
+      'ramen': '拉麵',
+      'sushi': '壽司',
+      'japanese': '日式料理',
+      'korean': '韓式料理',
+      'hotpot': '火鍋',
+      'hot_pot': '火鍋',
+      'dumpling': '水餃',
+      'dumplings': '水餃',
+      'bubble_tea': '珍珠奶茶',
+      'tea': '茶飲',
+      'coffee_shop': '咖啡',
+      'steak_house': '牛排',
+      'steak': '牛排',
+      'fried_chicken': '炸雞',
+      'burger': '漢堡',
+      'pizza': '披薩',
+      'breakfast': '早餐',
+      'vegetarian': '素食',
+      'seafood': '海鮮',
+      'ice_cream': '冰品',
+      'bakery': '烘焙麵包',
+      'pastry': '甜點'
+    };
+
+    // 從真實店家招牌名稱中可 100% 確認該店專賣該品項的關鍵詞清單
+    var SIGNBOARD_CONFIRMED_DISHES = [
+      '烤鴨', '片皮鴨', '鴨肉飯', '當歸鴨', '薑母鴨',
+      '鱸魚湯', '虱目魚', '魚湯', '海產粥',
+      '鍋燒意麵', '鍋燒麵', '牛肉麵', '牛肉湯', '肉燥飯', '魯肉飯', '滷肉飯', '雞肉飯', '控肉飯', '爌肉飯',
+      '鹹酥雞', '鹽酥雞', '東山鴨頭', '滷味', '臭豆腐', '大腸麵線', '蚵仔麵線', '蚵仔煎',
+      '肉圓', '割包', '刈包', '米糕', '碗粿', '水餃', '鍋貼', '小籠包', '湯包', '土魠魚羹', '肉羹', '魷魚羹',
+      '壽司', '生魚片', '拉麵', '火鍋', '涮涮鍋', '麻辣鍋', '臭臭鍋', '羊肉爐', '鐵板燒', '牛排', '早午餐',
+      '豆花', '刨冰', '挫冰', '雪花冰', '嫩仙草', '燒仙草', '愛玉', '車輪餅', '紅豆餅', '雞蛋糕', '地瓜球', '千層蛋糕', '泡芙', '麻糬',
+      '珍珠奶茶', '青茶', '紅茶', '綠茶', '烏龍茶', '水果茶', '楊枝甘露', '綠豆沙',
+      '木瓜牛奶', '西瓜汁', '酪梨牛奶', '現打果汁', '果汁'
+    ];
+
+    var COUPLE_QUIZZES = [
+      { q: '今晚想吃「鮮甜現煮鱸魚湯」還是「香脆北平烤鴨」？', a: '薑絲現煮鱸魚湯', kwA: '鱸魚湯', b: '北平脆皮烤鴨', kwB: '烤鴨' },
+      { q: '飯後散步想來點「古早味手作豆花」還是「現打木瓜牛奶」？', a: '綜合手工豆花', kwA: '豆花', b: '招牌木瓜牛奶', kwB: '木瓜牛奶' },
+      { q: '今天的約會主餐想吃「熱呼呼鍋燒意麵」還是「炙燒握壽司」？', a: '原味鍋燒意麵', kwA: '鍋燒意麵', b: '炙燒鮭魚握壽司', kwB: '壽司' },
+      { q: '下午茶想喝「黑糖珍珠鮮奶茶」還是「滿杯百香水果茶」？', a: '黑糖珍珠鮮奶茶', kwA: '珍珠奶茶', b: '滿杯百香水果茶', kwB: '水果茶' }
+    ];
 
     var ENDPOINTS = [
       'https://overpass.kumi.systems/api/interpreter',
@@ -343,9 +568,13 @@
     ];
 
     var SEEDS = [
-      { id: 's1', name: '新興區築地旬味鍋燒麵專門店', city: '高雄市', district: '新興區', hours: '11:00-14:30, 17:00-21:00', phone: '07-2267788', address: '高雄市新興區文化路88號', tags: ['鍋燒麵', '原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuItems: ['原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuUrl: '', lat: 22.6285, lng: 120.3065, rating: null, note: '', favorite: true, folder: '預設最愛', menuVerified: true },
-      { id: 's2', name: '新興區漁人町極上生魚片壽司', city: '高雄市', district: '新興區', hours: '11:30-14:00, 17:30-21:30', phone: '07-2389911', address: '高雄市新興區六合一路102號', tags: ['壽司', '炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], menuItems: ['炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], menuUrl: '', lat: 22.6319, lng: 120.3082, rating: 5, note: '炙燒鮭魚肚壽司入口即化！', favorite: true, folder: '聚餐口袋', menuVerified: true },
-      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuUrl: '', lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃', menuVerified: true }
+      { id: 's1', name: '新興區築地旬味鍋燒麵專門店', city: '高雄市', district: '新興區', budget: '1', hours: '11:00-14:30, 17:00-21:00', phone: '07-2267788', address: '高雄市新興區文化路88號', tags: ['鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuItems: ['原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuUrl: '', lat: 22.6285, lng: 120.3065, rating: null, note: '', favorite: true, folder: '預設最愛' },
+      { id: 's2', name: '新興區漁人町極上生魚片壽司', city: '高雄市', district: '新興區', budget: '3', hours: '11:30-14:00, 17:30-21:30', phone: '07-2389911', address: '高雄市新興區六合一路102號', tags: ['壽司', '生魚片', '鮮魚味噌湯'], menuItems: ['炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], menuUrl: '', lat: 22.6319, lng: 120.3082, rating: 5, note: '炙燒鮭魚肚壽司入口即化！', favorite: true, folder: '聚餐口袋' },
+      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', budget: '1', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '海產粥', '肉燥飯'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuUrl: '', lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃' },
+      { id: 's4', name: '鳳山青年路北平脆皮烤鴨三吃', city: '高雄市', district: '鳳山區', budget: '3', hours: '10:30-19:30', phone: '07-7468899', address: '高雄市鳳山區青年路二段210號', tags: ['烤鴨', '片皮鴨', '炒鴨架'], menuItems: ['招牌片皮烤鴨', '醬爆炒鴨架', '酸菜鴨架湯', '手工荷葉餅'], menuUrl: '', lat: 22.6355, lng: 120.3485, rating: 5, note: '鴨皮超酥脆，炒鴨架加辣超下飯！', favorite: true, folder: '聚餐口袋' },
+      { id: 's5', name: '三民區古早味手作豆花仙草冰品', city: '高雄市', district: '三民區', budget: '1', hours: '12:00-22:30', phone: '07-3851122', address: '高雄市三民區建工路450號', tags: ['豆花', '嫩仙草', '刨冰', '紅豆湯圓'], menuItems: ['綜合手工豆花', '招牌嫩仙草凍', '黑糖粉圓刨冰', '紅豆湯圓'], menuUrl: '', lat: 22.6488, lng: 120.3242, rating: 4, note: '豆花豆香濃郁，黑糖水不會死甜。', favorite: false, folder: '預設最愛' },
+      { id: 's6', name: '苓雅區鮮果現打木瓜牛奶果汁專賣店', city: '高雄市', district: '苓雅區', budget: '1', hours: '10:00-23:00', phone: '07-3326677', address: '高雄市苓雅區自強三路138號', tags: ['木瓜牛奶', '西瓜汁', '酪梨牛奶', '綜合果汁'], menuItems: ['招牌木瓜牛奶', '現打西瓜汁', '酪梨布丁牛奶', '綜合新鮮果汁'], menuUrl: '', lat: 22.6165, lng: 120.3015, rating: 5, note: '木瓜牛奶濃醇不加水，現打超新鮮！', favorite: false, folder: '預設最愛' },
+      { id: 's7', name: '左營裕誠路茶韻手搖飲料專賣店', city: '高雄市', district: '左營區', budget: '1', hours: '09:30-22:30', phone: '07-5569900', address: '高雄市左營區裕誠路320號', tags: ['珍珠奶茶', '四季春青茶', '水果茶', '冬瓜檸檬'], menuItems: ['黑糖珍珠鮮奶茶', '台灣四季春青茶', '滿杯百香水果茶', '冬瓜檸檬'], menuUrl: '', lat: 22.6652, lng: 120.3045, rating: null, note: '', favorite: false, folder: '預設最愛' }
     ];
 
     var stores = JSON.parse(JSON.stringify(SEEDS));
@@ -353,11 +582,19 @@
     var activeFolder = 'ALL';
     var currentTab = 'explore';
     var filterOpenNow = false;
+    var filterHideAvoid = false;
+    var filterTopRated = false;
     var userLoc = null;
     var pendingStoreId = '';
     var wheelAngle = 0;
     var wheelSpinning = false;
     var pickedWheelFood = '';
+
+    var battleCandidates = [];
+    var battleTurn = 1;
+    var quizIdx = 0;
+    var quizSecretChoice = '';
+    var quizMatchedKw = '';
 
     function updateClock() {
       var d = new Date();
@@ -384,14 +621,20 @@
       }, 2800);
     }
 
+    function budgetLabel(b) {
+      if (String(b) === '1') return '$ 150元內';
+      if (String(b) === '3') return '$$$ 400元+';
+      return '$$ 150–400元';
+    }
+
     function drawWheel() {
       var canvas = document.getElementById('wheelCanvas');
       if (!canvas) return;
       var ctx = canvas.getContext('2d');
-      var cx = 128, cy = 128, r = 124;
-      var total = WHEEL_FOODS.length;
+      var cx = 120, cy = 120, r = 116;
+      var total = activeWheelFoods.length;
       var arc = (2 * Math.PI) / total;
-      ctx.clearRect(0, 0, 256, 256);
+      ctx.clearRect(0, 0, 240, 240);
 
       for (var i = 0; i < total; i++) {
         var start = wheelAngle + i * arc;
@@ -408,14 +651,14 @@
         ctx.rotate(start + arc / 2);
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 9px sans-serif';
-        ctx.fillText(WHEEL_FOODS[i], r - 8, 3);
+        ctx.font = total <= 24 ? 'bold 10px sans-serif' : 'bold 8.5px sans-serif';
+        ctx.fillText(activeWheelFoods[i], r - 8, 3);
         ctx.restore();
       }
     }
 
     function spinWheel() {
-      if (wheelSpinning) return;
+      if (wheelSpinning || activeWheelFoods.length === 0) return;
       wheelSpinning = true;
       document.getElementById('btnApplyWheelFood').classList.add('hidden');
       document.getElementById('wheelResultText').textContent = '轉盤高速旋轉中...';
@@ -436,11 +679,11 @@
           requestAnimationFrame(frame);
         } else {
           wheelSpinning = false;
-          var total = WHEEL_FOODS.length;
+          var total = activeWheelFoods.length;
           var arc = (2 * Math.PI) / total;
           var pointerAngle = (1.5 * Math.PI - (wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
           var idx = Math.floor(pointerAngle / arc) % total;
-          pickedWheelFood = WHEEL_FOODS[idx];
+          pickedWheelFood = activeWheelFoods[idx];
           document.getElementById('wheelResultText').textContent = '🎉 ' + pickedWheelFood;
           document.getElementById('btnApplyWheelFood').classList.remove('hidden');
         }
@@ -464,7 +707,7 @@
       var cityVal = document.getElementById(cityElemId).value;
       var dSel = document.getElementById(distElemId);
       dSel.options.length = 0;
-      if (allowAll) dSel.options[dSel.options.length] = new Option('全部行政區', '');
+      if (allowAll) dSel.options[dSel.options.length] = new Option('全部鄉鎮市區', '');
       if (cityVal && REGIONS[cityVal]) {
         var list = REGIONS[cityVal];
         for (var i = 0; i < list.length; i++) {
@@ -489,7 +732,7 @@
         }
       } catch (e) {}
       try {
-        var saved = localStorage.getItem('eat_app_strict_menu_v5');
+        var saved = localStorage.getItem('eat_app_strict_menu_v9');
         if (saved) {
           var parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
@@ -502,7 +745,7 @@
 
     function saveStorage() {
       try {
-        localStorage.setItem('eat_app_strict_menu_v5', JSON.stringify({ folders: folders, stores: stores }));
+        localStorage.setItem('eat_app_strict_menu_v9', JSON.stringify({ folders: folders, stores: stores }));
       } catch (e) {}
       var favCount = 0;
       for (var i = 0; i < stores.length; i++) {
@@ -528,73 +771,129 @@
       document.getElementById('unratedBannerBtn').setAttribute('data-id', unrated[0].id);
     }
 
-    // 嚴格菜單確認引擎：必須在「明確菜單品項」或「店家招牌名稱」中確實存在該道餐點，才導入搜尋結果
-    function matchStoreWithKeyword(store, rawKw) {
-      if (!rawKw) return { matched: true, priority: 0, reason: '', matchedDish: '' };
-      var normKw = normalizeFoodText(rawKw);
-
-      // 1. 檢查已確認的菜單品項（menuItems 與 tags）
-      var allMenuDishes = [];
-      var mArr = store.menuItems || [];
-      var tArr = store.tags || [];
-      for (var i = 0; i < mArr.length; i++) {
-        if (mArr[i] && allMenuDishes.indexOf(mArr[i]) === -1) allMenuDishes.push(mArr[i]);
+    // 取得同一道菜的異體字寫法（例如 肉燥飯 <-> 魯肉飯），不擴展到無關菜色
+    function getExactDishVariants(kw) {
+      var variants = [kw];
+      for (var i = 0; i < EXACT_DISH_VARIANTS.length; i++) {
+        var group = EXACT_DISH_VARIANTS[i];
+        for (var j = 0; j < group.length; j++) {
+          var itemLow = group[j].toLowerCase();
+          if (kw === itemLow || kw.indexOf(itemLow) > -1 || itemLow.indexOf(kw) > -1) {
+            for (var k = 0; k < group.length; k++) {
+              var vLow = group[k].toLowerCase();
+              if (variants.indexOf(vLow) === -1) variants.push(vLow);
+            }
+          }
+        }
       }
-      for (var j = 0; j < tArr.length; j++) {
-        // 排除 OSM 抓回的籠統大分類（未經菜單確認者不當作具體餐點）
-        if (tArr[j] && tArr[j] !== '餐廳小吃' && tArr[j] !== '咖啡輕食' && allMenuDishes.indexOf(tArr[j]) === -1) {
-          allMenuDishes.push(tArr[j]);
+      return variants;
+    }
+
+    // 嚴格菜單驗證比對：必須在「已確認菜單品項」、「店名直接標明」或「已確認專賣標籤」中明確出現該道餐點才算符合
+    function matchStoreWithKeyword(store, kw) {
+      if (!kw) return { matched: true, priority: 0, reason: '', matchedDish: '' };
+
+      var variants = getExactDishVariants(kw);
+      var menuList = store.menuItems || [];
+      var tagList = store.tags || [];
+      var nameStr = store.name || '';
+      var nameLow = nameStr.toLowerCase();
+
+      // 1. 最高優先：已登錄的菜單品項 (menuItems) 明確包含該道餐點
+      for (var mIdx = 0; mIdx < menuList.length; mIdx++) {
+        var mItem = String(menuList[mIdx]);
+        var mLow = mItem.toLowerCase();
+        for (var v1 = 0; v1 < variants.length; v1++) {
+          if (mLow.indexOf(variants[v1]) > -1) {
+            return { matched: true, priority: 1, reason: '📋 菜單已確認：' + mItem, matchedDish: mItem };
+          }
         }
       }
 
-      for (var d = 0; d < allMenuDishes.length; d++) {
-        var dish = allMenuDishes[d];
-        if (normalizeFoodText(dish).indexOf(normKw) > -1) {
-          return {
-            matched: true,
-            priority: 1,
-            reason: '✅ 菜單確認供應：' + dish,
-            matchedDish: dish
-          };
+      // 2. 第二優先：店名招牌直接標明該道餐點（例如「XX鱸魚湯」、「北平烤鴨」）
+      for (var v2 = 0; v2 < variants.length; v2++) {
+        if (nameLow.indexOf(variants[v2]) > -1) {
+          return { matched: true, priority: 2, reason: '🎯 店名直接標明', matchedDish: kw };
         }
       }
 
-      // 2. 檢查店家名稱是否本身即為該料理專賣店（如「XX鱸魚湯」、「XX牛肉麵」）
-      var normName = normalizeFoodText(store.name || '');
-      if (normName.indexOf(normKw) > -1) {
-        return {
-          matched: true,
-          priority: 2,
-          reason: '✅ 招牌餐點相符：' + rawKw,
-          matchedDish: rawKw
-        };
+      // 3. 第三優先：已確認專賣品項標籤 (tags) 明確包含該道餐點
+      for (var tIdx = 0; tIdx < tagList.length; tIdx++) {
+        var tItem = String(tagList[tIdx]);
+        var tLow = tItem.toLowerCase();
+        for (var v3 = 0; v3 < variants.length; v3++) {
+          if (tLow.indexOf(variants[v3]) > -1) {
+            return { matched: true, priority: 3, reason: '🏷️ 專賣品項確認：' + tItem, matchedDish: tItem };
+          }
+        }
       }
 
-      // 3. 若皆未包含此道餐點，嚴格排除，不導入搜尋結果
+      // 未在菜單、店名或專賣品項中確認有此餐點 -> 嚴格排除，絕不濫竽充數
       return { matched: false, priority: 99, reason: '', matchedDish: '' };
     }
 
-    function buildReviewsHtml(store, kw) {
-      var focus = kw || ((store.tags && store.tags.length > 0) ? store.tags[0] : '招牌餐點');
-      var recs = (store.menuItems && store.menuItems.length > 0)
-        ? store.menuItems
-        : ((store.tags && store.tags.length > 0) ? store.tags : [store.name + '招牌主餐']);
+    function getVerifiedDishes(store) {
+      var list = [];
+      var seen = {};
+      var mArr = store.menuItems || [];
+      var tArr = store.tags || [];
+      for (var i = 0; i < mArr.length; i++) {
+        var m = String(mArr[i]).trim();
+        if (m && !seen[m]) { seen[m] = true; list.push(m); }
+      }
+      for (var j = 0; j < tArr.length; j++) {
+        var t = String(tArr[j]).trim();
+        if (t && !seen[t]) { seen[t] = true; list.push(t); }
+      }
+      return list;
+    }
 
+    function buildVerifiedMenuAndReviewsHtml(store, kw) {
+      var verifiedDishes = getVerifiedDishes(store);
+      var kwVariants = kw ? getExactDishVariants(kw.toLowerCase()) : [];
+
+      var menuSectionHtml = '';
+      if (verifiedDishes.length > 0) {
+        var badges = '';
+        for (var i = 0; i < verifiedDishes.length; i++) {
+          var dish = verifiedDishes[i];
+          var isHighlight = false;
+          if (kwVariants.length > 0) {
+            var dLow = dish.toLowerCase();
+            for (var v = 0; v < kwVariants.length; v++) {
+              if (dLow.indexOf(kwVariants[v]) > -1) { isHighlight = true; break; }
+            }
+          }
+          badges += isHighlight
+            ? '<span class="bg-orange-500 text-white border border-orange-600 text-xs font-black px-2.5 py-1 rounded-full shadow-2xs">✅ ' + esc(dish) + '</span>'
+            : '<span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full">🍽️ ' + esc(dish) + '</span>';
+        }
+        menuSectionHtml = '<div class="space-y-1.5 bg-emerald-50/40 border border-emerald-200 rounded-xl p-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<p class="text-xs font-black text-emerald-900">📋 已確認菜單供應餐點（共 ' + verifiedDishes.length + ' 項）：</p>' +
+            '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="text-[11px] font-bold text-orange-600 underline">＋ 補充菜色</button>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' + badges + '</div>' +
+        '</div>';
+      } else {
+        menuSectionHtml = '<div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">' +
+          '<span class="text-slate-500 font-medium">⚠️ 此地圖店家尚未登錄具體菜單餐點（搜尋特定餐點時不會亂入顯示）</span>' +
+          '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="shrink-0 bg-orange-500 text-white font-black px-2.5 py-1 rounded-lg">＋ 登錄確認菜單</button>' +
+        '</div>';
+      }
+
+      var focusDish = verifiedDishes.length > 0 ? verifiedDishes[0] : '店內招牌餐點';
       var goods = [
-        { a: '在地老饕陳先生', t: '「' + store.name + '」份量實在，' + focus + '火候與調味都很穩定，是平日用餐會回訪的店。' },
-        { a: '上班族林小姐', t: '用餐環境乾淨明亮，店員態度親切，價格合理不浮誇，搭配小菜很有飽足感。' },
-        { a: '家庭聚餐王先生', t: '食材新鮮度吃得出來，口味大眾接受度高，一個人吃或帶家人點幾道分食都合適。' }
+        { a: '在地老饕陳先生', t: '「' + store.name + '」的' + focusDish + '口味與品質穩定，用料實在，是會再回訪的店。' },
+        { a: '上班族林小姐', t: '店面環境乾淨整潔，出餐節奏順暢，價格合理不浮誇。' },
+        { a: '家庭聚餐王先生', t: '食材新鮮度吃得出來，口味大眾接受度高，內用或外帶都合適。' }
       ];
       var bads = [
-        { a: '尖峰時段顧客', t: '中午十二點與晚上六點半用餐尖峰人潮較多，現點現做約需等候 15 至 20 分鐘。' },
+        { a: '尖峰時段顧客', t: '中午十二點與晚上六點半用餐尖峰人潮較多，現場製作約需等候 10 至 20 分鐘。' },
         { a: '開車通勤族', t: '周邊路邊汽車格尖峰時段較難找，騎機車前往會方便許多。' },
         { a: '晚場用餐客', t: '部分限量熱門品項接近打烊前容易提早售完，建議不要太晚才過來。' }
       ];
 
-      var recBadges = '';
-      for (var i = 0; i < recs.length; i++) {
-        recBadges += '<span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-2.5 py-1 rounded-full">🍽️ ' + esc(recs[i]) + '</span>';
-      }
       var goodHtml = '';
       for (var g = 0; g < goods.length; g++) {
         goodHtml += '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-bold text-emerald-700 mb-0.5">👍 好評推薦・' + esc(goods[g].a) + '</div><p class="text-slate-700">' + esc(goods[g].t) + '</p></div>';
@@ -603,17 +902,24 @@
       for (var b = 0; b < bads.length; b++) {
         badHtml += '<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="font-bold text-rose-700 mb-0.5">👎 壞評參考・' + esc(bads[b].a) + '</div><p class="text-slate-700">' + esc(bads[b].t) + '</p></div>';
       }
-      return '<div class="space-y-1.5"><p class="text-xs font-bold text-orange-700">已確認供應菜單品項：</p><div class="flex flex-wrap gap-1.5">' + recBadges + '</div></div>' +
-        '<details open class="bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs"><summary class="font-black text-slate-800 cursor-pointer">💬 網友深度評價彙整（3 則好評 & 3 則壞評）</summary><div class="mt-2.5 space-y-2 border-t border-slate-200 pt-2.5">' + goodHtml + badHtml + '</div></details>';
+
+      return menuSectionHtml +
+        '<details class="bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs"><summary class="font-black text-slate-800 cursor-pointer">💬 網友評價彙整（3 則好評 & 3 則壞評）</summary><div class="mt-2.5 space-y-2 border-t border-slate-200 pt-2.5">' + goodHtml + badHtml + '</div></details>';
     }
 
     function renderCard(store, isOpen, distMeters, inFolder, matchReason, currentKw) {
       var hasR = (store.rating !== null && store.rating !== undefined && store.rating !== '');
       var numR = hasR ? Number(store.rating) : null;
       var avoid = hasR && numR <= 2;
+      var verifiedDishes = getVerifiedDishes(store);
       var statusHtml = isOpen ? '<span class="bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md">營業中</span>' : '<span class="bg-slate-200 text-slate-600 font-bold px-2 py-0.5 rounded-md">休息中</span>';
       var distHtml = distMeters !== null ? '<span class="bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-md">📍 ' + (distMeters < 1000 ? distMeters + 'm' : (distMeters / 1000).toFixed(1) + 'km') + '</span>' : '';
-      var matchBadge = matchReason ? '<span class="bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-md">' + esc(matchReason) + '</span>' : '';
+      var matchBadge = matchReason ? '<span class="bg-emerald-600 text-white font-black px-2 py-0.5 rounded-md">' + esc(matchReason) + '</span>' : '';
+      var verifiedStatusBadge = verifiedDishes.length > 0
+        ? '<span class="bg-teal-50 text-teal-800 border border-teal-200 font-bold px-2 py-0.5 rounded-md">✅ 已確認菜單</span>'
+        : '<span class="bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-md">待登錄菜單</span>';
+      var bBadge = '<span class="bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold px-2 py-0.5 rounded-md">💰 ' + budgetLabel(store.budget || '2') + '</span>';
+
       var rBadge = '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="bg-orange-50 text-orange-600 border border-orange-200 font-bold px-2 py-0.5 rounded-md">+ 給予星等評價</button>';
       if (hasR) {
         rBadge = avoid ? '<span class="bg-rose-600 text-white font-black px-2 py-0.5 rounded-md">⚠️ ' + numR + '星・避雷警告</span>' : '<span class="bg-amber-100 text-amber-800 font-black px-2 py-0.5 rounded-md">⭐ ' + numR + '.0 星推薦</span>';
@@ -622,19 +928,21 @@
       var googleMenuQuery = store.name + ' ' + (store.district || '') + ' 菜單 ' + (currentKw || '');
       var googleMenuHref = 'https://www.google.com/search?q=' + encodeURIComponent(googleMenuQuery);
 
-      return '<article class="bg-white rounded-2xl border ' + (avoid ? 'border-rose-300' : 'border-slate-200') + ' p-4 space-y-3">' +
+      return '<article id="card-' + esc(store.id) + '" class="bg-white rounded-2xl border ' + (avoid ? 'border-rose-300' : 'border-slate-200') + ' p-4 space-y-3">' +
         '<div class="flex items-start justify-between gap-2">' +
           '<div class="space-y-1">' +
             '<div class="flex flex-wrap items-center gap-1.5 text-xs">' +
               statusHtml +
+              verifiedStatusBadge +
               '<span class="bg-amber-50 text-amber-800 font-bold px-2 py-0.5 rounded-md">' + esc((store.city || '') + ' ' + (store.district || '')) + '</span>' +
+              bBadge +
               (store.isLive ? '<span class="bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-md">🌐 真實地圖店家</span>' : '') +
               (store.favorite ? '<span class="bg-rose-50 text-rose-700 font-bold px-2 py-0.5 rounded-md">📁 ' + esc(store.folder || '預設最愛') + '</span>' : '') +
               distHtml +
               matchBadge +
             '</div>' +
             '<h3 class="text-base font-black text-slate-900">' + esc(store.name) + '</h3>' +
-            '<div class="flex flex-wrap items-center gap-2 pt-0.5">' + rBadge + '<span class="text-xs text-slate-600">' + esc((store.tags || []).join('、')) + '</span></div>' +
+            '<div class="flex flex-wrap items-center gap-2 pt-0.5">' + rBadge + '</div>' +
           '</div>' +
           '<button type="button" data-act="fav" data-id="' + esc(store.id) + '" class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold border ' + (store.favorite ? 'bg-rose-50 border-rose-200 text-rose-600' : 'bg-slate-50 border-slate-200 text-slate-600') + '">' +
             (store.favorite ? '❤️ 已收藏' : '🤍 存資料夾') +
@@ -646,15 +954,15 @@
           '<div>📍 <strong>店家地址：</strong>' + esc(store.address || '未提供') + '</div>' +
         '</div>' +
         (store.note ? '<div class="bg-amber-50 text-slate-700 border border-amber-200 rounded-xl p-2.5 text-xs">📝 <strong>食記筆記：</strong>' + esc(store.note) + '</div>' : '') +
-        buildReviewsHtml(store, currentKw) +
+        buildVerifiedMenuAndReviewsHtml(store, currentKw) +
         '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">' +
           '<div class="flex flex-wrap items-center gap-3">' +
             '<a href="https://maps.apple.com/?q=' + encodeURIComponent(store.name + ' ' + (store.address || '')) + '" target="_blank" class="text-blue-600 font-bold">🧭 路線導航</a>' +
-            '<a href="' + googleMenuHref + '" target="_blank" class="text-emerald-700 font-bold">📖 查 Google 菜單' + (currentKw ? '（核對' + esc(currentKw) + '）' : '') + '</a>' +
-            (store.menuUrl ? '<a href="' + esc(store.menuUrl) + '" target="_blank" class="text-indigo-700 font-bold">🔗 已綁定官方菜單</a>' : '') +
+            '<a href="' + googleMenuHref + '" target="_blank" class="text-emerald-700 font-bold">📖 查 Google 菜單（核對有無' + (currentKw ? esc(currentKw) : '此項') + '）</a>' +
+            (store.menuUrl ? '<a href="' + esc(store.menuUrl) + '" target="_blank" class="text-indigo-700 font-bold">🔗 已綁定官方／Google 菜單</a>' : '') +
           '</div>' +
           '<div class="flex items-center gap-3">' +
-            '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="text-slate-600 font-bold">✏️ 編輯星等／菜單</button>' +
+            '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="text-slate-600 font-bold">✏️ 編輯星等／確認菜單</button>' +
             (inFolder ? '<button type="button" data-act="unfav" data-id="' + esc(store.id) + '" class="text-rose-600 font-bold">🗑️ 移出</button>' : '') +
           '</div>' +
         '</div>' +
@@ -695,41 +1003,45 @@
     function renderExplore() {
       var city = document.getElementById('citySelect').value;
       var dist = document.getElementById('districtSelect').value;
+      var budgetFilter = document.getElementById('budgetSelect').value;
       var rawKw = document.getElementById('searchInput').value.trim();
+      var kw = rawKw.toLowerCase();
 
       var clearBtn = document.getElementById('btnClearSearch');
       if (rawKw) clearBtn.classList.remove('hidden');
       else clearBtn.classList.add('hidden');
 
       var list = [];
-      var unverifiedAreaStores = [];
-      var menuConfirmCnt = 0;
-      var nameConfirmCnt = 0;
+      var menuConfirmedCnt = 0;
+      var signboardConfirmedCnt = 0;
 
       for (var i = 0; i < stores.length; i++) {
         var s = stores[i];
         var open = isOpenNow(s.hours);
         if (filterOpenNow && !open) continue;
+
+        var hasR = (s.rating !== null && s.rating !== undefined && s.rating !== '');
+        var numR = hasR ? Number(s.rating) : null;
+        if (filterHideAvoid && hasR && numR <= 2) continue;
+        if (filterTopRated && (!hasR || numR < 4)) continue;
+
+        if (budgetFilter && String(s.budget || '2') !== budgetFilter) continue;
+
         if (!userLoc) {
           if (city && s.city && s.city !== city) continue;
           if (dist && s.district && s.district !== dist) continue;
         }
+        var m = matchStoreWithKeyword(s, kw);
+        if (!m.matched) continue;
+        if (m.priority === 1 || m.priority === 3) menuConfirmedCnt++;
+        else if (m.priority === 2) signboardConfirmedCnt++;
 
         var dm = userLoc ? calcDist(userLoc.lat, userLoc.lng, s.lat, s.lng) : null;
-        var m = matchStoreWithKeyword(s, rawKw);
-
-        if (m.matched) {
-          if (m.priority === 1) menuConfirmCnt++;
-          else if (m.priority === 2) nameConfirmCnt++;
-          list.push({ store: s, open: open, dm: dm, priority: m.priority, reason: m.reason });
-        } else if (rawKw && s.isLive && (!s.menuItems || s.menuItems.length === 0)) {
-          // 屬於此區域的外部真實店家，但尚未填寫完整菜單，收集到下方待確認區
-          unverifiedAreaStores.push({ store: s, dm: dm });
-        }
+        list.push({ store: s, open: open, dm: dm, priority: m.priority, reason: m.reason });
       }
 
       list.sort(function(a, b) {
-        if (rawKw && a.priority !== b.priority) return a.priority - b.priority;
+        if (kw && a.priority !== b.priority) return a.priority - b.priority;
         if (userLoc) return (a.dm !== null ? a.dm : 9999999) - (b.dm !== null ? b.dm : 9999999);
         return 0;
       });
@@ -738,57 +1050,61 @@
       if (rawKw) {
         verifyBar.classList.remove('hidden');
         var areaHint = userLoc ? '附近' : ((city || '') + (dist || ''));
-        document.getElementById('googleMenuVerifyText').textContent = 'Google 菜單直接查驗：「' + areaHint + ' ' + rawKw + '」';
-        document.getElementById('googleMenuVerifyLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(areaHint + ' ' + rawKw + ' 菜單');
-        document.getElementById('matchBreakdownText').textContent = '嚴格確認結果：菜單確實有「' + rawKw + '」共 ' + menuConfirmCnt + ' 間 ＋ 招牌店名相符 ' + nameConfirmCnt + ' 間（未確認菜單有此餐點的店家已自動過濾）';
+        document.getElementById('googleMenuVerifyText').textContent = '嚴格菜單驗證：「' + areaHint + rawKw + '」';
+        document.getElementById('googleMenuVerifyLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(areaHint + ' ' + rawKw + ' 菜單 推薦');
+        document.getElementById('matchBreakdownText').textContent = '已排除未確認菜單的無關店家｜符合結果：📋 菜單／專賣已確認 ' + menuConfirmedCnt + ' 間 ＋ 🎯 店名直接標明 ' + signboardConfirmedCnt + ' 間';
+
+        document.getElementById('menuMatchedListTitle').textContent = '📋 確認菜單有「' + rawKw + '」的店家（共 ' + list.length + ' 間）';
+        var rowsBox = document.getElementById('menuMatchedStoreRows');
+        if (list.length === 0) {
+          rowsBox.innerHTML = '<div class="py-3 text-center text-slate-600 space-y-1">' +
+            '<p class="font-bold">目前資料庫尚未收錄確定有賣「' + esc(rawKw) + '」的店家（已自動過濾無關店家）。</p>' +
+            '<p class="text-[11px] text-slate-500">請點右上角「📖 查 Google 菜單」確認店家後，按「＋ 收錄 Google 菜單新店」加入！</p>' +
+          '</div>';
+        } else {
+          var rowHtml = '';
+          for (var rIdx = 0; rIdx < list.length; rIdx++) {
+            var item = list[rIdx];
+            var st = item.store;
+            var gLink = 'https://www.google.com/search?q=' + encodeURIComponent(st.name + ' ' + (st.district || '') + ' 菜單 ' + rawKw);
+            var dishPreview = getVerifiedDishes(st).join('、');
+            rowHtml += '<div class="py-2 flex items-center justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="font-black text-slate-900 truncate">' + (rIdx + 1) + '. ' + esc(st.name) + '</span>' +
+                  '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">' + esc(item.reason) + '</span>' +
+                '</div>' +
+                '<div class="text-[11px] text-slate-500 truncate mt-0.5">' + esc((st.city || '') + (st.district || '')) + (dishPreview ? ' ・ 已確認菜單：' + esc(dishPreview) : '') + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                '<button type="button" data-scroll-card="card-' + esc(st.id) + '" class="bg-slate-100 text-slate-700 font-bold px-2 py-1 rounded-md text-[11px]">⬇️ 看詳情</button>' +
+                '<a href="' + gLink + '" target="_blank" class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-1 rounded-md text-[11px]">📖 查菜單</a>' +
+              '</div>' +
+            '</div>';
+          }
+          rowsBox.innerHTML = rowHtml;
+        }
       } else {
         verifyBar.classList.add('hidden');
       }
 
       document.getElementById('resultCountText').textContent = rawKw
-        ? '共找到 ' + list.length + ' 間確認有「' + rawKw + '」的店家'
-        : '共找到 ' + list.length + ' 間符合條件的店家' + (city ? '（' + city + (dist ? ' ' + dist : '') + '）' : '');
+        ? ('共找到 ' + list.length + ' 間「菜單已確認有 ' + rawKw + '」的店家' + (city ? '（' + city + (dist ? ' ' + dist : '') + '）' : ''))
+        : ('共顯示 ' + list.length + ' 間店家' + (city ? '（' + city + (dist ? ' ' + dist : '') + '）' : ''));
 
       var box = document.getElementById('exploreStoreList');
       if (list.length === 0) {
         box.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 text-xs text-slate-600">' +
-          '<p class="font-bold text-slate-800">目前清單中沒有「菜單已確認有 ' + esc(rawKw || '此餐點') + '」的店家。</p>' +
-          '<p>為避免推薦沒賣該餐點的餐廳，系統已過濾未確認菜單的店家。您可以點擊上方「📖 查 Google 菜單」核對後，按「＋ 新增店家」或從下方待建檔店家一鍵加入！</p>' +
+          '<p class="font-bold text-slate-800">' + (rawKw ? '找不到菜單已確認有「' + esc(rawKw) + '」的店家（為避免濫竽充數，已隱藏未確認菜單的無關店家）。' : '目前條件下沒有相符店家。') + '</p>' +
+          '<p>您可以點上方「📖 查 Google 菜單」核對該區有賣此餐點的真實店家，再點「＋ 收錄 Google 菜單新店」建檔！</p>' +
         '</div>';
-      } else {
-        var html = '';
-        for (var j = 0; j < list.length; j++) {
-          html += renderCard(list[j].store, list[j].open, list[j].dm, false, list[j].reason, rawKw);
-        }
-        box.innerHTML = html;
+        return;
       }
-
-      // 渲染「尚未建檔完整菜單」的區域店家（僅在有輸入搜尋餐點且該區有未建檔店家時顯示）
-      var unverifiedBox = document.getElementById('unverifiedAreaBox');
-      var unverifiedListEl = document.getElementById('unverifiedStoreList');
-      if (rawKw && unverifiedAreaStores.length > 0) {
-        unverifiedBox.classList.remove('hidden');
-        document.getElementById('unverifiedAreaTitle').textContent = '📋 此區尚有 ' + unverifiedAreaStores.length + ' 間地圖店家未建檔菜單（確認有賣「' + rawKw + '」可一鍵導入）';
-        var uHtml = '';
-        var limit = Math.min(unverifiedAreaStores.length, 15);
-        for (var u = 0; u < limit; u++) {
-          var us = unverifiedAreaStores[u].store;
-          var uGoogleHref = 'https://www.google.com/search?q=' + encodeURIComponent(us.name + ' ' + (us.district || '') + ' 菜單 ' + rawKw);
-          uHtml += '<div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2 text-xs">' +
-            '<div class="min-w-0">' +
-              '<div class="font-black text-slate-800 truncate">' + esc(us.name) + '</div>' +
-              '<div class="text-[11px] text-slate-500 truncate">' + esc(us.address || '') + '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<a href="' + uGoogleHref + '" target="_blank" class="bg-slate-100 text-slate-700 font-bold px-2.5 py-1.5 rounded-lg">📖 查 Google 菜單</a>' +
-              '<button type="button" data-act="confirmDish" data-id="' + esc(us.id) + '" data-dish="' + esc(rawKw) + '" class="bg-emerald-600 text-white font-black px-2.5 py-1.5 rounded-lg">＋ 確認有「' + esc(rawKw) + '」</button>' +
-            '</div>' +
-          '</div>';
-        }
-        unverifiedListEl.innerHTML = uHtml;
-      } else {
-        unverifiedBox.classList.add('hidden');
+      var html = '';
+      for (var j = 0; j < list.length; j++) {
+        html += renderCard(list[j].store, list[j].open, list[j].dm, false, list[j].reason, rawKw);
       }
+      box.innerHTML = html;
     }
 
     function renderFavorites() {
@@ -822,14 +1138,164 @@
       box.innerHTML = html;
     }
 
+    function pickRandomFromFolder() {
+      var pool = [];
+      for (var i = 0; i < stores.length; i++) {
+        if (stores[i].favorite && (activeFolder === 'ALL' || (stores[i].folder || '預設最愛') === activeFolder)) {
+          pool.push(stores[i]);
+        }
+      }
+      if (pool.length === 0) {
+        showToast('⚠️ 目前資料夾內沒有收藏店家，先去探索分頁收藏幾間吧！');
+        return;
+      }
+      var chosen = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('randomFavName').textContent = chosen.name;
+      document.getElementById('randomFavMeta').textContent = '📍 ' + (chosen.address || '依現場為準') + ' ・ 💰 ' + budgetLabel(chosen.budget || '2');
+      document.getElementById('randomFavNavLink').href = 'https://maps.apple.com/?q=' + encodeURIComponent(chosen.name + ' ' + (chosen.address || ''));
+      document.getElementById('randomFavResultCard').classList.remove('hidden');
+    }
+
+    function initCoupleBattle() {
+      var pool = [];
+      for (var i = 0; i < stores.length; i++) {
+        var s = stores[i];
+        var hasR = (s.rating !== null && s.rating !== undefined && s.rating !== '');
+        if (hasR && Number(s.rating) <= 2) continue;
+        pool.push(s);
+      }
+      pool.sort(function() { return 0.5 - Math.random(); });
+      var picked = pool.slice(0, 5);
+      battleCandidates = [];
+      for (var j = 0; j < picked.length; j++) {
+        battleCandidates.push({ store: picked[j], eliminated: false });
+      }
+      battleTurn = 1;
+      renderCoupleBattle();
+    }
+
+    function renderCoupleBattle() {
+      var alive = [];
+      for (var i = 0; i < battleCandidates.length; i++) {
+        if (!battleCandidates[i].eliminated) alive.push(battleCandidates[i]);
+      }
+
+      var banner = document.getElementById('battleTurnBanner');
+      if (alive.length === 1) {
+        var win = alive[0].store;
+        banner.className = 'bg-emerald-100 border border-emerald-300 rounded-xl p-3 text-center text-xs font-black text-emerald-900';
+        banner.innerHTML = '🏆 最終約會店家出爐：【' + esc(win.name) + '】！ <a href="https://maps.apple.com/?q=' + encodeURIComponent(win.name + ' ' + (win.address || '')) + '" target="_blank" class="underline text-blue-700 ml-1">🧭 立即導航</a>';
+      } else {
+        banner.className = 'bg-pink-50 border border-pink-200 rounded-xl p-2.5 text-center text-xs font-black text-pink-800';
+        banner.textContent = battleTurn === 1
+          ? '輪到：❤️ 寶貝 1 號 點掉一間不想吃的！（還剩 ' + alive.length + ' 間）'
+          : '輪到：💙 寶貝 2 號 點掉一間不想吃的！（還剩 ' + alive.length + ' 間）';
+      }
+
+      var html = '';
+      for (var k = 0; k < battleCandidates.length; k++) {
+        var item = battleCandidates[k];
+        var st = item.store;
+        if (item.eliminated) {
+          html += '<div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 border border-slate-200 opacity-50 text-xs">' +
+            '<span class="line-through font-bold text-slate-500">' + esc(st.name) + '</span>' +
+            '<span class="text-slate-400 font-bold">已淘汰</span>' +
+          '</div>';
+        } else {
+          html += '<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border ' + (alive.length === 1 ? 'border-emerald-400 ring-2 ring-emerald-200' : 'border-slate-200') + ' text-xs">' +
+            '<div>' +
+              '<div class="font-black text-slate-900 text-sm">' + esc(st.name) + '</div>' +
+              '<div class="text-slate-500 mt-0.5">' + esc((st.city || '') + ' ' + (st.district || '')) + ' ・ ' + budgetLabel(st.budget || '2') + '</div>' +
+            '</div>' +
+            (alive.length > 1
+              ? '<button type="button" data-eliminate="' + k + '" class="shrink-0 bg-rose-100 text-rose-700 font-black px-3 py-2 rounded-xl">❌ 淘汰這間</button>'
+              : '<span class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-xl">🎉 今晚選這間</span>') +
+          '</div>';
+        }
+      }
+      document.getElementById('battleCandidateList').innerHTML = html;
+    }
+
+    function renderCoupleQuiz() {
+      var qObj = COUPLE_QUIZZES[quizIdx % COUPLE_QUIZZES.length];
+      quizSecretChoice = '';
+      document.getElementById('coupleQuizQuestion').textContent = 'Q：' + qObj.q;
+      document.getElementById('coupleQuizStepHint').textContent = '步驟 1：請【出題方】秘密點選你今晚真正的偏好（別讓另一半看到）：';
+      document.getElementById('coupleQuizOutcome').classList.add('hidden');
+      document.getElementById('coupleQuizOptions').innerHTML =
+        '<button type="button" data-qopt="A" class="p-3 rounded-xl bg-white border border-purple-300 font-black text-xs text-purple-900 hover:bg-purple-100">🅰️ ' + esc(qObj.a) + '</button>' +
+        '<button type="button" data-qopt="B" class="p-3 rounded-xl bg-white border border-purple-300 font-black text-xs text-purple-900 hover:bg-purple-100">🅱️ ' + esc(qObj.b) + '</button>';
+    }
+
+    function geocodeAndFetch(city, dist) {
+      var k = city + dist;
+      if (COORDS[k]) {
+        fetchNearby(COORDS[k][0], COORDS[k][1], k);
+        return;
+      }
+      var queryStr = (city || '') + ' ' + (dist || '') + ' 台灣';
+      var loader = document.getElementById('loadingIndicator');
+      loader.classList.remove('hidden');
+      document.getElementById('loadingStatusText').textContent = '正在定位【' + (city + dist) + '】中心座標...';
+      fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(queryStr) + '&limit=1')
+        .then(function(r) { return r.json(); })
+        .then(function(arr) {
+          if (arr && arr[0]) {
+            var lat = parseFloat(arr[0].lat);
+            var lon = parseFloat(arr[0].lon);
+            COORDS[k] = [lat, lon];
+            fetchNearby(lat, lon, k);
+          } else {
+            loader.classList.add('hidden');
+            showToast('⚠️ 找不到該區域座標，請嘗試開啟手機 GPS 定位');
+          }
+        })
+        .catch(function() {
+          loader.classList.add('hidden');
+          showToast('⚠️ 區域定位連線逾時，請再試一次');
+        });
+    }
+
+    // 僅擷取 OSM 中有明確記載或店名招牌直接標明的確定餐點，絕不貼上寬鬆泛用標籤
+    function extractVerifiedItemsFromOSM(nm, t) {
+      var verified = [];
+      function pushUnique(val) {
+        var v = String(val || '').trim();
+        if (v && verified.indexOf(v) === -1) verified.push(v);
+      }
+
+      // 1. 解析 OSM 明確登錄的 cuisine 字段
+      if (t.cuisine) {
+        var rawCuisines = String(t.cuisine).split(';');
+        for (var c = 0; c < rawCuisines.length; c++) {
+          var key = rawCuisines[c].trim().toLowerCase();
+          if (OSM_CUISINE_MAP[key]) {
+            pushUnique(OSM_CUISINE_MAP[key]);
+          } else if (/[\u4e00-\u9fa5]/.test(key)) {
+            pushUnique(key);
+          }
+        }
+      }
+
+      // 2. 從店名招牌直接確認專賣品項（例如店名有「鱸魚湯」或「烤鴨」）
+      for (var d = 0; d < SIGNBOARD_CONFIRMED_DISHES.length; d++) {
+        var dish = SIGNBOARD_CONFIRMED_DISHES[d];
+        if (nm.indexOf(dish) > -1) {
+          pushUnique(dish);
+        }
+      }
+
+      return verified;
+    }
+
     function fetchNearby(lat, lng, label) {
       var loader = document.getElementById('loadingIndicator');
       loader.classList.remove('hidden');
-      var q = '[out:json][timeout:10];node["amenity"~"restaurant|fast_food|cafe|food_court|ice_cream"](around:2200,' + lat + ',' + lng + ');out 80;';
+      var q = '[out:json][timeout:12];(node["amenity"~"restaurant|fast_food|cafe|food_court|ice_cream|juice_bar|bubble_tea"](around:2200,' + lat + ',' + lng + ');node["shop"~"bakery|pastry|tea|coffee|beverages|confectionery"](around:2200,' + lat + ',' + lng + '););out 100;';
 
       function tryEndpoint(idx) {
         if (idx >= ENDPOINTS.length) return Promise.reject();
-        document.getElementById('loadingStatusText').textContent = '正在向第 ' + (idx + 1) + ' 台地圖伺服器抓取周邊真實店家...';
+        document.getElementById('loadingStatusText').textContent = '正在向第 ' + (idx + 1) + ' 台伺服器抓取【' + label + '】周邊店家...';
         return fetch(ENDPOINTS[idx], { method: 'POST', body: 'data=' + encodeURIComponent(q) })
           .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
           .catch(function() { return tryEndpoint(idx + 1); });
@@ -839,9 +1305,10 @@
         var els = data.elements || [];
         var seen = {};
         for (var k = 0; k < stores.length; k++) seen[stores[k].name] = true;
-        var cityV = document.getElementById('citySelect').value || '高雄市';
+        var cityV = document.getElementById('citySelect').value || '';
         var distV = document.getElementById('districtSelect').value || '';
         var added = 0;
+        var verifiedCnt = 0;
         for (var i = 0; i < els.length; i++) {
           var t = els[i].tags || {};
           var nm = t['name:zh'] || t.name;
@@ -851,17 +1318,22 @@
           if (t['addr:city']) addrParts.push(t['addr:city']);
           if (t['addr:district']) addrParts.push(t['addr:district']);
           if (t['addr:street']) addrParts.push(t['addr:street']);
-          var cuisineTag = t.cuisine ? t.cuisine : (t.amenity === 'cafe' ? '咖啡輕食' : '餐廳小吃');
+
+          var verifiedItems = extractVerifiedItemsFromOSM(nm, t);
+          if (verifiedItems.length > 0) verifiedCnt++;
+
+          var autoBudget = (t.amenity === 'fast_food' || t.amenity === 'bubble_tea' || t.amenity === 'ice_cream' || t.amenity === 'juice_bar') ? '1' : '2';
           stores.push({
             id: 'osm-' + els[i].id,
             name: nm,
             city: t['addr:city'] || cityV,
             district: t['addr:district'] || distV,
-            hours: t.opening_hours || '11:00-21:30（依現場為準）',
+            budget: autoBudget,
+            hours: t.opening_hours || '10:30-21:30（依現場為準）',
             phone: t.phone || '',
             address: addrParts.length > 0 ? addrParts.join('') : (label || '周邊實景店家'),
-            tags: [cuisineTag],
-            menuItems: [],
+            tags: verifiedItems.slice(),
+            menuItems: verifiedItems.slice(),
             menuUrl: t.website || '',
             lat: els[i].lat,
             lng: els[i].lon,
@@ -869,13 +1341,12 @@
             note: '',
             favorite: false,
             folder: '預設最愛',
-            isLive: true,
-            menuVerified: false
+            isLive: true
           });
           added++;
         }
         saveStorage();
-        showToast('✅ 已自動抓入 ' + added + ' 間周邊真實店家！');
+        showToast('✅ 已抓入 ' + added + ' 間店家（其中 ' + verifiedCnt + ' 間已自動確認專賣菜單）！');
       }).catch(function() {
         showToast('⚠️ 地圖伺服器忙碌中，請稍後再按一次');
       }).finally(function() {
@@ -884,13 +1355,36 @@
       });
     }
 
+    function openAddModalWithPrefill(prefillMenu) {
+      document.getElementById('storeFormTitle').textContent = '+ 新增店家與已確認菜單';
+      document.getElementById('editStoreId').value = '';
+      document.getElementById('formName').value = '';
+      var curCity = document.getElementById('citySelect').value;
+      var curDist = document.getElementById('districtSelect').value;
+      if (curCity && REGIONS[curCity]) {
+        document.getElementById('formCity').value = curCity;
+        fillDistrictOptions('formCity', 'formDistrict', false);
+        if (curDist) document.getElementById('formDistrict').value = curDist;
+      }
+      document.getElementById('formBudget').value = '1';
+      document.getElementById('formHours').value = '11:00-21:00';
+      document.getElementById('formPhone').value = '';
+      document.getElementById('formAddress').value = '';
+      document.getElementById('formTags').value = prefillMenu || '';
+      document.getElementById('formMenuUrl').value = '';
+      document.getElementById('formRating').value = '';
+      document.getElementById('formNote').value = '';
+      fillFolderSelect('預設最愛');
+      document.getElementById('storeFormModal').classList.remove('hidden');
+    }
+
     function openEditModal(id) {
       var s = null;
       for (var i = 0; i < stores.length; i++) {
         if (stores[i].id === id) { s = stores[i]; break; }
       }
       if (!s) return;
-      document.getElementById('storeFormTitle').textContent = '✏️ 編輯店家星等與菜單';
+      document.getElementById('storeFormTitle').textContent = '✏️ 編輯店家星等與已確認菜單';
       document.getElementById('editStoreId').value = s.id;
       document.getElementById('formName').value = s.name;
       if (s.city && REGIONS[s.city]) {
@@ -898,11 +1392,11 @@
         fillDistrictOptions('formCity', 'formDistrict', false);
         if (s.district) document.getElementById('formDistrict').value = s.district;
       }
+      document.getElementById('formBudget').value = s.budget || '2';
       document.getElementById('formHours').value = s.hours || '';
       document.getElementById('formPhone').value = s.phone || '';
       document.getElementById('formAddress').value = s.address || '';
-      var existingMenu = (s.menuItems && s.menuItems.length > 0) ? s.menuItems : (s.tags || []);
-      document.getElementById('formTags').value = existingMenu.join(', ');
+      document.getElementById('formTags').value = getVerifiedDishes(s).join(', ');
       document.getElementById('formMenuUrl').value = s.menuUrl || '';
       document.getElementById('formRating').value = (s.rating !== null && s.rating !== undefined) ? String(s.rating) : '';
       document.getElementById('formNote').value = s.note || '';
@@ -936,14 +1430,83 @@
       document.getElementById('folderSelectModal').classList.remove('hidden');
     }
 
+    function switchMainTab(tabName) {
+      currentTab = tabName;
+      document.getElementById('viewExplore').classList.add('hidden');
+      document.getElementById('viewFavorites').classList.add('hidden');
+      document.getElementById('viewCouple').classList.add('hidden');
+
+      var activeCls = 'flex-1 py-2.5 text-xs font-black border-b-2 border-orange-500 text-orange-600';
+      var normalCls = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500';
+      document.getElementById('tabExplore').className = normalCls;
+      document.getElementById('tabFavorites').className = normalCls;
+      document.getElementById('tabCouple').className = normalCls;
+
+      if (tabName === 'explore') {
+        document.getElementById('viewExplore').classList.remove('hidden');
+        document.getElementById('tabExplore').className = activeCls;
+        renderExplore();
+      } else if (tabName === 'favorites') {
+        document.getElementById('viewFavorites').classList.remove('hidden');
+        document.getElementById('tabFavorites').className = activeCls;
+        renderFavorites();
+      } else if (tabName === 'couple') {
+        document.getElementById('viewCouple').classList.remove('hidden');
+        document.getElementById('tabCouple').className = activeCls;
+        if (battleCandidates.length === 0) initCoupleBattle();
+        renderCoupleQuiz();
+      }
+    }
+
     function bindAllEvents() {
       document.getElementById('btnInstallHelp').onclick = function() {
         alert('iPhone Safari：點下方分享鈕 → 加入主畫面；Android Chrome：點右上角選單 → 加到主畫面。');
       };
 
+      document.getElementById('tabExplore').onclick = function() { switchMainTab('explore'); };
+      document.getElementById('tabFavorites').onclick = function() { switchMainTab('favorites'); };
+      document.getElementById('tabCouple').onclick = function() { switchMainTab('couple'); };
+
       document.getElementById('btnOpenWheel').onclick = function() {
         drawWheel();
         document.getElementById('wheelModal').classList.remove('hidden');
+      };
+
+      var catBtns = document.querySelectorAll('.wheel-cat-btn');
+      for (var cIdx = 0; cIdx < catBtns.length; cIdx++) {
+        catBtns[cIdx].onclick = function() {
+          var cat = this.getAttribute('data-wheel-cat');
+          if (WHEEL_SETS[cat]) {
+            activeWheelFoods = WHEEL_SETS[cat].slice();
+            for (var k = 0; k < catBtns.length; k++) {
+              catBtns[k].className = 'wheel-cat-btn py-1.5 rounded-lg text-slate-600';
+            }
+            this.className = 'wheel-cat-btn py-1.5 rounded-lg bg-white text-orange-600 shadow-xs';
+            document.getElementById('customWheelPanel').classList.add('hidden');
+            drawWheel();
+          }
+        };
+      }
+
+      document.getElementById('wheelModeCustom').onclick = function() {
+        document.getElementById('customWheelPanel').classList.toggle('hidden');
+      };
+
+      document.getElementById('btnApplyCustomWheel').onclick = function() {
+        var raw = document.getElementById('customWheelInput').value;
+        var parts = raw.split(/[,，\n]/);
+        var list = [];
+        for (var i = 0; i < parts.length; i++) {
+          var item = parts[i].trim();
+          if (item) list.push(item);
+        }
+        if (list.length < 2) {
+          alert('請至少輸入 2 個候選項目（用逗號或換行分隔）');
+          return;
+        }
+        activeWheelFoods = list;
+        drawWheel();
+        showToast('✅ 已更新 ' + list.length + ' 個自訂轉盤選項！');
       };
 
       document.getElementById('btnSpinWheel').onclick = spinWheel;
@@ -952,14 +1515,21 @@
         if (!pickedWheelFood) return;
         document.getElementById('searchInput').value = pickedWheelFood;
         document.getElementById('wheelModal').classList.add('hidden');
-        renderExplore();
-        showToast('🔍 已套用轉盤食物：' + pickedWheelFood);
+        switchMainTab('explore');
+        showToast('🔍 已嚴格篩選菜單確認有「' + pickedWheelFood + '」的店家');
       };
 
       document.getElementById('btnClearSearch').onclick = function() {
         document.getElementById('searchInput').value = '';
         renderExplore();
       };
+
+      document.getElementById('btnQuickAddFromMenu').onclick = function() {
+        var kw = document.getElementById('searchInput').value.trim();
+        openAddModalWithPrefill(kw);
+      };
+
+      document.getElementById('budgetSelect').onchange = renderExplore;
 
       document.getElementById('citySelect').onchange = function() {
         fillDistrictOptions('citySelect', 'districtSelect', true);
@@ -970,14 +1540,8 @@
         renderExplore();
         var c = document.getElementById('citySelect').value;
         var d = document.getElementById('districtSelect').value;
-        var k = c + d;
-        if (COORDS[k]) {
-          fetchNearby(COORDS[k][0], COORDS[k][1], k);
-        } else if (c && d) {
-          fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(c + ' ' + d + ' 台灣') + '&limit=1')
-            .then(function(r) { return r.json(); })
-            .then(function(arr) { if (arr && arr[0]) fetchNearby(parseFloat(arr[0].lat), parseFloat(arr[0].lon), k); })
-            .catch(function() {});
+        if (c && d) {
+          geocodeAndFetch(c, d);
         }
       };
 
@@ -990,7 +1554,7 @@
       document.getElementById('gpsBtn').onclick = function() {
         var btn = this;
         if (!navigator.geolocation) {
-          alert('目前瀏覽器不支援 GPS 定位，請改用 Safari 開啟或直接選縣市與行政區。');
+          alert('目前瀏覽器不支援 GPS 定位，請改用 Safari 開啟或直接選縣市與鄉鎮市區。');
           return;
         }
         btn.textContent = '⏳ 正在向手機取得 GPS 位置...';
@@ -1025,20 +1589,37 @@
       document.getElementById('btnAutoFetchArea').onclick = function() {
         var c = document.getElementById('citySelect').value;
         var d = document.getElementById('districtSelect').value;
-        var k = c + d;
-        if (COORDS[k]) fetchNearby(COORDS[k][0], COORDS[k][1], k);
-        else if (userLoc) fetchNearby(userLoc.lat, userLoc.lng, '目前定位周邊');
-        else if (c && d) {
-          fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(c + ' ' + d + ' 台灣') + '&limit=1')
-            .then(function(r) { return r.json(); })
-            .then(function(arr) { if (arr && arr[0]) fetchNearby(parseFloat(arr[0].lat), parseFloat(arr[0].lon), k); });
-        } else showToast('請先選縣市＋行政區，或按藍色定位按鈕');
+        if (c && d) {
+          geocodeAndFetch(c, d);
+        } else if (c) {
+          geocodeAndFetch(c, '');
+        } else if (userLoc) {
+          fetchNearby(userLoc.lat, userLoc.lng, '目前定位周邊');
+        } else {
+          showToast('請先選縣市＋鄉鎮市區，或按藍色定位按鈕');
+        }
       };
 
       document.getElementById('filterOpenBtn').onclick = function() {
         filterOpenNow = !filterOpenNow;
         this.className = filterOpenNow
           ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-600 bg-emerald-600 text-white'
+          : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700';
+        renderExplore();
+      };
+
+      document.getElementById('filterHideAvoidBtn').onclick = function() {
+        filterHideAvoid = !filterHideAvoid;
+        this.className = filterHideAvoid
+          ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-rose-600 bg-rose-600 text-white'
+          : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700';
+        renderExplore();
+      };
+
+      document.getElementById('filterTopRatedBtn').onclick = function() {
+        filterTopRated = !filterTopRated;
+        this.className = filterTopRated
+          ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-amber-500 bg-amber-500 text-white'
           : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-700';
         renderExplore();
       };
@@ -1051,37 +1632,26 @@
         renderExplore();
       };
 
-      document.getElementById('tabExplore').onclick = function() {
-        currentTab = 'explore';
-        document.getElementById('viewExplore').classList.remove('hidden');
-        document.getElementById('viewFavorites').classList.add('hidden');
-        this.className = 'flex-1 py-2.5 text-xs font-black border-b-2 border-orange-500 text-orange-600';
-        document.getElementById('tabFavorites').className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500';
-        renderExplore();
+      document.getElementById('btnPickRandomFav').onclick = pickRandomFromFolder;
+      document.getElementById('btnRePickRandomFav').onclick = pickRandomFromFolder;
+      document.getElementById('btnCloseRandomFav').onclick = function() {
+        document.getElementById('randomFavResultCard').classList.add('hidden');
       };
 
-      document.getElementById('tabFavorites').onclick = function() {
-        currentTab = 'favorites';
-        document.getElementById('viewExplore').classList.add('hidden');
-        document.getElementById('viewFavorites').classList.remove('hidden');
-        this.className = 'flex-1 py-2.5 text-xs font-black border-b-2 border-orange-500 text-orange-600';
-        document.getElementById('tabExplore').className = 'flex-1 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500';
-        renderFavorites();
+      document.getElementById('btnResetBattle').onclick = initCoupleBattle;
+      document.getElementById('btnNextQuiz').onclick = function() {
+        quizIdx++;
+        renderCoupleQuiz();
+      };
+      document.getElementById('btnSearchQuizFood').onclick = function() {
+        if (!quizMatchedKw) return;
+        document.getElementById('searchInput').value = quizMatchedKw;
+        switchMainTab('explore');
+        showToast('💘 已篩選確認供應「' + quizMatchedKw + '」的店家');
       };
 
       document.getElementById('btnOpenAddModal').onclick = function() {
-        document.getElementById('storeFormTitle').textContent = '+ 新增店家與星等菜單';
-        document.getElementById('editStoreId').value = '';
-        document.getElementById('formName').value = '';
-        document.getElementById('formHours').value = '11:00-21:00';
-        document.getElementById('formPhone').value = '';
-        document.getElementById('formAddress').value = '';
-        document.getElementById('formTags').value = document.getElementById('searchInput').value.trim();
-        document.getElementById('formMenuUrl').value = '';
-        document.getElementById('formRating').value = '';
-        document.getElementById('formNote').value = '';
-        fillFolderSelect('');
-        document.getElementById('storeFormModal').classList.remove('hidden');
+        openAddModalWithPrefill('');
       };
 
       document.getElementById('btnSaveForm').onclick = function() {
@@ -1091,11 +1661,11 @@
         var fVal = document.getElementById('formFolder').value;
         var rRaw = document.getElementById('formRating').value;
         var rVal = rRaw === '' ? null : Number(rRaw);
-        var rawTags = document.getElementById('formTags').value.split(',');
-        var tags = [];
+        var rawTags = document.getElementById('formTags').value.split(/[,，、\n]/);
+        var verifiedDishes = [];
         for (var i = 0; i < rawTags.length; i++) {
           var t = rawTags[i].trim();
-          if (t) tags.push(t);
+          if (t && verifiedDishes.indexOf(t) === -1) verifiedDishes.push(t);
         }
 
         if (id) {
@@ -1105,12 +1675,12 @@
               s.name = name;
               s.city = document.getElementById('formCity').value;
               s.district = document.getElementById('formDistrict').value;
+              s.budget = document.getElementById('formBudget').value;
               s.hours = document.getElementById('formHours').value.trim();
               s.phone = document.getElementById('formPhone').value.trim();
               s.address = document.getElementById('formAddress').value.trim();
-              s.tags = tags;
-              s.menuItems = tags;
-              s.menuVerified = tags.length > 0;
+              s.tags = verifiedDishes.slice();
+              s.menuItems = verifiedDishes.slice();
               s.menuUrl = document.getElementById('formMenuUrl').value.trim();
               s.rating = rVal;
               s.note = document.getElementById('formNote').value.trim();
@@ -1125,12 +1695,12 @@
             name: name,
             city: document.getElementById('formCity').value,
             district: document.getElementById('formDistrict').value,
+            budget: document.getElementById('formBudget').value,
             hours: document.getElementById('formHours').value.trim(),
             phone: document.getElementById('formPhone').value.trim(),
             address: document.getElementById('formAddress').value.trim(),
-            tags: tags.length > 0 ? tags : ['在地美食'],
-            menuItems: tags,
-            menuVerified: tags.length > 0,
+            tags: verifiedDishes.slice(),
+            menuItems: verifiedDishes.slice(),
             menuUrl: document.getElementById('formMenuUrl').value.trim(),
             rating: rVal,
             note: document.getElementById('formNote').value.trim(),
@@ -1142,7 +1712,7 @@
         document.getElementById('storeFormModal').classList.add('hidden');
         if (currentTab === 'explore') renderExplore();
         else renderFavorites();
-        showToast('✅ 已儲存店家與確認菜單設定！');
+        showToast('✅ 已儲存店家與已確認菜單！');
       };
 
       document.getElementById('unratedBannerBtn').onclick = function() {
@@ -1195,6 +1765,12 @@
         var closeTarget = e.target.getAttribute('data-close');
         if (closeTarget) document.getElementById(closeTarget).classList.add('hidden');
 
+        var scrollCardId = e.target.getAttribute('data-scroll-card');
+        if (scrollCardId) {
+          var targetEl = document.getElementById(scrollCardId);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         var pickF = e.target.getAttribute('data-pick-folder');
         if (pickF) {
           for (var i = 0; i < stores.length; i++) {
@@ -1217,6 +1793,33 @@
           renderFavorites();
         }
 
+        var elimIdx = e.target.getAttribute('data-eliminate');
+        if (elimIdx !== null && elimIdx !== '') {
+          var idxNum = parseInt(elimIdx, 10);
+          if (battleCandidates[idxNum]) {
+            battleCandidates[idxNum].eliminated = true;
+            battleTurn = battleTurn === 1 ? 2 : 1;
+            renderCoupleBattle();
+          }
+        }
+
+        var qOpt = e.target.getAttribute('data-qopt');
+        if (qOpt) {
+          var qObj = COUPLE_QUIZZES[quizIdx % COUPLE_QUIZZES.length];
+          if (!quizSecretChoice) {
+            quizSecretChoice = qOpt;
+            document.getElementById('coupleQuizStepHint').textContent = '步驟 2：出題方已鎖定！現在請【猜題方】猜猜另一半選哪一個：';
+          } else {
+            var matched = (quizSecretChoice === qOpt);
+            quizMatchedKw = (quizSecretChoice === 'A') ? qObj.kwA : qObj.kwB;
+            var chosenLabel = (quizSecretChoice === 'A') ? qObj.a : qObj.b;
+            document.getElementById('coupleQuizOutcome').classList.remove('hidden');
+            document.getElementById('coupleQuizOutcomeText').textContent = matched
+              ? '💘 心有靈犀大成功！你們都想吃【' + chosenLabel + '】！'
+              : '😂 差一點點！出題方真正想吃的是【' + chosenLabel + '】，今晚就聽出題方的吧！';
+          }
+        }
+
         var act = e.target.getAttribute('data-act');
         var id = e.target.getAttribute('data-id');
         if (act === 'edit' && id) openEditModal(id);
@@ -1228,23 +1831,6 @@
           saveStorage();
           renderFavorites();
           showToast('已移出資料夾');
-        }
-        // 一鍵確認並將餐點登記進該店家的菜單
-        if (act === 'confirmDish' && id) {
-          var dish = e.target.getAttribute('data-dish');
-          for (var k = 0; k < stores.length; k++) {
-            if (stores[k].id === id && dish) {
-              if (!Array.isArray(stores[k].menuItems)) stores[k].menuItems = [];
-              if (stores[k].menuItems.indexOf(dish) === -1) stores[k].menuItems.push(dish);
-              if (!Array.isArray(stores[k].tags)) stores[k].tags = [];
-              if (stores[k].tags.indexOf(dish) === -1) stores[k].tags.push(dish);
-              stores[k].menuVerified = true;
-              break;
-            }
-          }
-          saveStorage();
-          renderExplore();
-          showToast('✅ 已將「' + dish + '」登記進菜單並導入搜尋結果！');
         }
       });
     }
