@@ -83,7 +83,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-black text-orange-600 bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
-            步驟 2：輸入想吃的食物（如：鍋燒、鱸魚湯）
+            步驟 2：輸入想吃的食物（店名＋菜單雙重比對）
           </span>
           <button type="button" id="btnOpenWheel" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-sm">
             🎡 不知道吃什麼？美食轉盤 (48種)
@@ -91,7 +91,10 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
-          <input type="text" id="searchInput" placeholder="🔍 輸入食物或店名，如：鱸魚湯、鍋燒、壽司..." class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
+          <div class="relative flex-1">
+            <input type="text" id="searchInput" placeholder="🔍 輸入餐點或店名，如：鱸魚湯、鍋燒、牛肉麵..." class="w-full px-3.5 py-2.5 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium" />
+            <button type="button" id="btnClearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">清除</button>
+          </div>
           <div class="flex gap-2">
             <button type="button" id="btnAutoFetchArea" class="flex-1 bg-indigo-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl">
               🌐 自動抓此區真實店家
@@ -103,11 +106,14 @@
         </div>
 
         <!-- Google 菜單直接查驗橫幅（輸入食物時自動出現） -->
-        <div id="googleMenuVerifyBar" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-          <span class="text-emerald-900 font-bold" id="googleMenuVerifyText"></span>
-          <a id="googleMenuVerifyLink" href="#" target="_blank" class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-lg">
-            📖 查 Google 菜單
-          </a>
+        <div id="googleMenuVerifyBar" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-emerald-900 font-bold" id="googleMenuVerifyText"></span>
+            <a id="googleMenuVerifyLink" href="#" target="_blank" class="shrink-0 bg-emerald-600 text-white font-black px-3 py-1.5 rounded-lg">
+              📖 查 Google 菜單
+            </a>
+          </div>
+          <p class="text-[11px] text-emerald-700" id="matchBreakdownText"></p>
         </div>
 
         <div class="flex items-center gap-2 overflow-x-auto pt-1" id="quickChipsBar">
@@ -118,6 +124,7 @@
           <button type="button" data-kw="鍋燒" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍲 鍋燒</button>
           <button type="button" data-kw="壽司" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍣 壽司</button>
           <button type="button" data-kw="拉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🍜 拉麵</button>
+          <button type="button" data-kw="牛肉麵" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥩 牛肉麵</button>
           <button type="button" data-kw="火鍋" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🥘 火鍋</button>
           <button type="button" data-kw="宵夜" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">🌙 宵夜</button>
         </div>
@@ -126,7 +133,7 @@
 
     <div class="flex items-center justify-between px-1">
       <p class="text-xs font-bold text-slate-600" id="resultCountText">共找到 0 間符合條件的店家</p>
-      <span class="text-xs font-bold text-emerald-700">支援店名＋Google菜單雙比對</span>
+      <span class="text-xs font-bold text-emerald-700">店名相符＋菜單雙重比對</span>
     </div>
 
     <div id="loadingIndicator" class="hidden bg-white rounded-2xl border border-blue-200 p-6 text-center space-y-2">
@@ -198,11 +205,11 @@
     </div>
   </div>
 
-  <!-- 新增與編輯店家星等彈窗 -->
+  <!-- 新增與編輯店家星等／菜單彈窗 -->
   <div id="storeFormModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 id="storeFormTitle" class="text-base font-black text-slate-800">+ 新增／編輯店家與星等評價</h2>
+        <h2 id="storeFormTitle" class="text-base font-black text-slate-800">+ 新增／編輯店家與星等菜單</h2>
         <button type="button" data-close="storeFormModal" class="text-slate-400 font-bold px-2">✕</button>
       </div>
       <input type="hidden" id="editStoreId" />
@@ -235,8 +242,12 @@
         <input type="text" id="formAddress" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
-        <label class="font-bold block mb-1">食物標籤 / 菜單餐點（逗號分隔）</label>
-        <input type="text" id="formTags" placeholder="鱸魚湯, 鍋燒麵, 宵夜" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <label class="font-bold block mb-1">店內供應菜單餐點（逗號分隔，搜尋食物會直接比對）</label>
+        <input type="text" id="formTags" placeholder="薑絲鱸魚湯, 肉燥飯, 海產粥, 鍋燒麵" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="font-bold block mb-1">Google 菜單 / 外送菜單網址（選填）</label>
+        <input type="url" id="formMenuUrl" placeholder="https://www.google.com/maps/..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
       </div>
       <div>
         <label class="font-bold block mb-1">收藏至資料夾</label>
@@ -306,15 +317,35 @@
 
     var WHEEL_COLORS = ['#f97316', '#fbbf24', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#14b8a6'];
 
-    // 菜單語意關聯庫：讓只寫「小吃店／海產店／餐廳」的圖資店也能被具體菜名比對到
+    // 擴充菜單語意庫：比對圖資店家分類與常見供應菜單
     var MENU_SYNONYMS = {
-      '鱸魚湯': ['魚湯', '海產', '海鮮', '虱目魚', '粥', '小吃', '熱炒', '台菜', '餐廳'],
-      '魚湯': ['鱸魚', '海產', '海鮮', '虱目魚', '粥', '小吃'],
-      '鍋燒': ['麵', '意麵', '烏龍', '小吃', '宵夜', '早餐', '飲料'],
-      '壽司': ['日本', '日式', '生魚片', '刺身', '丼', '料理'],
-      '拉麵': ['日本', '日式', '麵', '料理'],
-      '火鍋': ['鍋', '涮涮', '麻辣', '薑母鴨', '羊肉爐'],
-      '宵夜': ['豆漿', '永和', '串燒', '鹹酥雞', '滷味', '熱炒', '小吃']
+      '鱸魚湯': ['魚湯', '海產', '海鮮', '虱目魚', '粥', '小吃', '熱炒', '台菜', '魚肚', '鮮魚'],
+      '魚湯': ['鱸魚', '海產', '海鮮', '虱目魚', '粥', '小吃', '熱炒'],
+      '鍋燒': ['麵', '意麵', '烏龍', '小吃', '宵夜', '早餐', '飲料', '茶飲'],
+      '牛肉麵': ['麵', '牛肉', '水餃', '小吃', '餐館'],
+      '牛肉湯': ['牛肉', '熱炒', '小吃', '台南'],
+      '肉燥飯': ['魯肉飯', '滷肉飯', '小吃', '便當', '麵', '魚湯', '控肉'],
+      '雞肉飯': ['火雞肉', '小吃', '便當', '鴨肉'],
+      '控肉飯': ['爌肉', '便當', '小吃', '肉燥'],
+      '便當': ['排骨', '雞腿', '快餐', '自助餐', '池上', '燒臘'],
+      '水餃': ['鍋貼', '麵', '八方', '北方', '小吃'],
+      '小籠包': ['湯包', '蒸餃', '豆漿', '早餐', '點心'],
+      '鴨肉': ['當歸', '冬粉', '小吃', '飯'],
+      '海產粥': ['海鮮', '海產', '魚湯', '鱸魚', '熱炒', '粥'],
+      '鹹酥雞': ['鹽酥雞', '炸物', '雞排', '宵夜'],
+      '滷味': ['加熱滷味', '東山鴨頭', '小吃', '宵夜'],
+      '壽司': ['日本', '日式', '生魚片', '刺身', '丼', '料理', '居酒屋'],
+      '拉麵': ['日本', '日式', '麵', '豚骨', '料理'],
+      '咖哩': ['日式', '豬排', '簡餐', '洋食'],
+      '丼飯': ['日式', '牛丼', '親子丼', '豬排', '料理'],
+      '韓式': ['韓國', '炸雞', '石鍋', '部隊鍋', '烤肉', '豆腐鍋'],
+      '泰式': ['泰國', '打拋', '椒麻雞', '南洋', '異國'],
+      '河粉': ['越南', '越式', '南洋', '小吃'],
+      '火鍋': ['鍋', '涮涮', '麻辣', '薑母鴨', '羊肉爐', '臭臭鍋'],
+      '牛排': ['鐵板燒', '排餐', '西餐', '夜市'],
+      '義大利麵': ['義式', '焗烤', '燉飯', '早午餐', '咖啡'],
+      '蛋餅': ['早餐', '早午餐', '豆漿', '吐司', '漢堡'],
+      '宵夜': ['豆漿', '永和', '串燒', '鹹酥雞', '滷味', '熱炒', '小吃', '鍋燒']
     };
 
     var ENDPOINTS = [
@@ -324,9 +355,9 @@
     ];
 
     var SEEDS = [
-      { id: 's1', name: '新興區築地旬味鍋燒麵專門店', city: '高雄市', district: '新興區', hours: '11:00-14:30, 17:00-21:00', phone: '07-2267788', address: '高雄市新興區文化路88號', tags: ['鍋燒麵', '日式料理', '丼飯'], menuItems: ['原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], lat: 22.6285, lng: 120.3065, rating: null, note: '', favorite: true, folder: '預設最愛' },
-      { id: 's2', name: '新興區漁人町極上生魚片壽司', city: '高雄市', district: '新興區', hours: '11:30-14:00, 17:30-21:30', phone: '07-2389911', address: '高雄市新興區六合一路102號', tags: ['壽司', '生魚片', '日式料理'], menuItems: ['炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], lat: 22.6319, lng: 120.3082, rating: 5, note: '炙燒鮭魚肚壽司入口即化！', favorite: true, folder: '聚餐口袋' },
-      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '海產粥', '肉燥飯', '小吃'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃' }
+      { id: 's1', name: '新興區築地旬味鍋燒麵專門店', city: '高雄市', district: '新興區', hours: '11:00-14:30, 17:00-21:00', phone: '07-2267788', address: '高雄市新興區文化路88號', tags: ['鍋燒麵', '日式料理', '丼飯'], menuItems: ['原味鍋燒意麵', '海鮮鍋燒烏龍', '日式炸豬排丼'], menuUrl: '', lat: 22.6285, lng: 120.3065, rating: null, note: '', favorite: true, folder: '預設最愛' },
+      { id: 's2', name: '新興區漁人町極上生魚片壽司', city: '高雄市', district: '新興區', hours: '11:30-14:00, 17:30-21:30', phone: '07-2389911', address: '高雄市新興區六合一路102號', tags: ['壽司', '生魚片', '日式料理'], menuItems: ['炙燒鮭魚握壽司', '綜合生魚片', '鮮魚味噌湯'], menuUrl: '', lat: 22.6319, lng: 120.3082, rating: 5, note: '炙燒鮭魚肚壽司入口即化！', favorite: true, folder: '聚餐口袋' },
+      { id: 's3', name: '鳥松大埤路深海現煮鱸魚湯海產粥', city: '高雄市', district: '鳥松區', hours: '10:30-21:30', phone: '07-7315566', address: '高雄市鳥松區大埤路115號', tags: ['鱸魚湯', '海產粥', '肉燥飯', '小吃'], menuItems: ['薑絲現煮鱸魚湯', '味噌鱸魚湯', '招牌海產粥', '古早味肉燥飯'], menuUrl: '', lat: 22.6562, lng: 120.3612, rating: null, note: '', favorite: true, folder: '宵夜必吃' }
     ];
 
     var stores = JSON.parse(JSON.stringify(SEEDS));
@@ -470,7 +501,7 @@
         }
       } catch (e) {}
       try {
-        var saved = localStorage.getItem('eat_app_stable_v3');
+        var saved = localStorage.getItem('eat_app_stable_v4');
         if (saved) {
           var parsed = JSON.parse(saved);
           if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
@@ -483,7 +514,7 @@
 
     function saveStorage() {
       try {
-        localStorage.setItem('eat_app_stable_v3', JSON.stringify({ folders: folders, stores: stores }));
+        localStorage.setItem('eat_app_stable_v4', JSON.stringify({ folders: folders, stores: stores }));
       } catch (e) {}
       var favCount = 0;
       for (var i = 0; i < stores.length; i++) {
@@ -509,29 +540,43 @@
       document.getElementById('unratedBannerBtn').setAttribute('data-id', unrated[0].id);
     }
 
+    // 核心雙重比對引擎：priority 1=店名相符, 2=菜單/標籤明確供應, 3=語意關聯菜單供應
     function matchStoreWithKeyword(store, kw) {
-      if (!kw) return { matched: true, reason: '' };
+      if (!kw) return { matched: true, priority: 0, reason: '' };
       var nameLow = (store.name || '').toLowerCase();
       var tagsLow = (store.tags || []).join(' ').toLowerCase();
       var menuLow = (store.menuItems || []).join(' ').toLowerCase();
       var noteLow = (store.note || '').toLowerCase();
 
-      // 1. 店名直接相符（最高優先）
+      // 第一層：店名直接相符
       if (nameLow.indexOf(kw) > -1) {
-        return { matched: true, reason: '🎯 店名相符' };
+        return { matched: true, priority: 1, reason: '🎯 店名相符' };
       }
-      // 2. 標籤或已知菜單品項直接相符
-      if (tagsLow.indexOf(kw) > -1 || menuLow.indexOf(kw) > -1 || noteLow.indexOf(kw) > -1) {
-        return { matched: true, reason: '📋 菜單／標籤供應「' + kw + '」' };
+
+      // 第二層：店內菜單清單或標籤明確包含此餐點
+      if (menuLow.indexOf(kw) > -1 || tagsLow.indexOf(kw) > -1 || noteLow.indexOf(kw) > -1) {
+        return { matched: true, priority: 2, reason: '📋 菜單供應「' + kw + '」' };
       }
-      // 3. 語意關聯菜單比對（針對圖資只標記「海產店／小吃店」的店家）
-      var syns = MENU_SYNONYMS[kw] || [];
-      for (var i = 0; i < syns.length; i++) {
-        if (nameLow.indexOf(syns[i]) > -1 || tagsLow.indexOf(syns[i]) > -1) {
-          return { matched: true, reason: '📖 關聯菜單可能供應（點下方查 Google 菜單確認）' };
+
+      // 第三層：語意關聯菜單庫比對（支援部分字詞與同義料理）
+      var synKeys = Object.keys(MENU_SYNONYMS);
+      var relatedTerms = MENU_SYNONYMS[kw] ? MENU_SYNONYMS[kw].slice() : [];
+      for (var kIdx = 0; kIdx < synKeys.length; kIdx++) {
+        if (kw.indexOf(synKeys[kIdx]) > -1 || synKeys[kIdx].indexOf(kw) > -1) {
+          var arr = MENU_SYNONYMS[synKeys[kIdx]];
+          for (var a = 0; a < arr.length; a++) {
+            if (relatedTerms.indexOf(arr[a]) === -1) relatedTerms.push(arr[a]);
+          }
         }
       }
-      return { matched: false, reason: '' };
+
+      for (var i = 0; i < relatedTerms.length; i++) {
+        if (nameLow.indexOf(relatedTerms[i]) > -1 || tagsLow.indexOf(relatedTerms[i]) > -1) {
+          return { matched: true, priority: 3, reason: '📖 關聯菜單供應（點下方查 Google 菜單）' };
+        }
+      }
+
+      return { matched: false, priority: 99, reason: '' };
     }
 
     function buildReviewsHtml(store, kw) {
@@ -572,38 +617,4 @@
       var numR = hasR ? Number(store.rating) : null;
       var avoid = hasR && numR <= 2;
       var statusHtml = isOpen ? '<span class="bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-md">營業中</span>' : '<span class="bg-slate-200 text-slate-600 font-bold px-2 py-0.5 rounded-md">休息中</span>';
-      var distHtml = distMeters !== null ? '<span class="bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-md">📍 ' + (distMeters < 1000 ? distMeters + 'm' : (distMeters / 1000).toFixed(1) + 'km') + '</span>' : '';
-      var matchBadge = matchReason ? '<span class="bg-purple-100 text-purple-800 font-bold px-2 py-0.5 rounded-md">' + esc(matchReason) + '</span>' : '';
-      var rBadge = '<button type="button" data-act="edit" data-id="' + esc(store.id) + '" class="bg-orange-50 text-orange-600 border border-orange-200 font-bold px-2 py-0.5 rounded-md">+ 給予星等評價</button>';
-      if (hasR) {
-        rBadge = avoid ? '<span class="bg-rose-600 text-white font-black px-2 py-0.5 rounded-md">⚠️ ' + numR + '星・避雷警告</span>' : '<span class="bg-amber-100 text-amber-800 font-black px-2 py-0.5 rounded-md">⭐ ' + numR + '.0 星推薦</span>';
-      }
-
-      var googleMenuQuery = store.name + ' ' + (store.district || '') + ' 菜單 ' + (currentKw || '');
-
-      return '<article class="bg-white rounded-2xl border ' + (avoid ? 'border-rose-300' : 'border-slate-200') + ' p-4 space-y-3">' +
-        '<div class="flex items-start justify-between gap-2">' +
-          '<div class="space-y-1">' +
-            '<div class="flex flex-wrap items-center gap-1.5 text-xs">' +
-              statusHtml +
-              '<span class="bg-amber-50 text-amber-800 font-bold px-2 py-0.5 rounded-md">' + esc((store.city || '') + ' ' + (store.district || '')) + '</span>' +
-              (store.isLive ? '<span class="bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-md">🌐 真實地圖店家</span>' : '') +
-              (store.favorite ? '<span class="bg-rose-50 text-rose-700 font-bold px-2 py-0.5 rounded-md">📁 ' + esc(store.folder || '預設最愛') + '</span>' : '') +
-              distHtml +
-              matchBadge +
-            '</div>' +
-            '<h3 class="text-base font-black text-slate-900">' + esc(store.name) + '</h3>' +
-            '<div class="flex flex-wrap items-center gap-2 pt-0.5">' + rBadge + '<span class="text-xs text-slate-600">' + esc((store.tags || []).join('、')) + '</span></div>' +
-          '</div>' +
-          '<button type="button" data-act="fav" data-id="' + esc(store.id) + '" class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold border ' + (store.favorite ? 'bg-rose-50 border-rose-200 text-rose-600' : 'bg-slate-50 border-slate-200 text-slate-600') + '">' +
-            (store.favorite ? '❤️ 已收藏' : '🤍 存資料夾') +
-          '</button>' +
-        '</div>' +
-        '<div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1 border border-slate-100">' +
-          '<div>🕒 <strong>營業時間：</strong>' + esc(store.hours || '依現場為準') + '</div>' +
-          (store.phone ? '<div>📞 <strong>聯絡電話：</strong><a href="tel:' + esc(store.phone) + '" class="text-blue-600 underline font-bold">' + esc(store.phone) + '</a></div>' : '') +
-          '<div>📍 <strong>店家地址：</strong>' + esc(store.address || '未提供') + '</div>' +
-        '</div>' +
-        (store.note ? '<div class="bg-amber-50 text-slate-700 border border-amber-200 rounded-xl p-2.5 text-xs">📝 <strong>食記筆記：</strong>' + esc(store.note) + '</div>' : '') +
-        buildReviewsHtml(store, currentKw) +
-        '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-1
+      var distHtml = distMeters !== null ? '<span class="bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-md">📍 ' + (distMeters < 1000 ? distMeters + 'm' : (distMeters / 
